@@ -1,0 +1,25 @@
+# Secrets and personal settings: never publish them
+config.json
+*_key
+*_key.pub
+*.keystore
+*.jks
+# Build outputs
+build/
+*.o
+*.apk
+*.apk.idsig
+*.dylib
+# Games, BIOS, SDK
+*.sfc
+*.smc
+*.nes
+*.gb
+*.gbc
+*.gba
+*.zip
+*.7z
+toolchain/
+.DS_Store
+.venv/
+ipad-wall-dashboard/ipad/screen/sender/screen-sender

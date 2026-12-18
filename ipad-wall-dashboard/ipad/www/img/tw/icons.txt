@@ -1,0 +1,93 @@
+# keyword (no accents, lower case) | Twemoji file (emoji code), or home-made x-... image (drawings in sources/, converted by conv.swift)
+# The first keyword found at the start of a word of the item name wins, so longer phrases come first.
+water|1f4a7
+milk|1f95b
+egg|1f95a
+butter|1f9c8
+cheese|1f9c0
+yogurt|1f963
+yoghurt|1f963
+coffee|2615
+tea|1f375
+potato|1f954
+apple|1f34e
+fruit|1f34e
+vegetable|1f966
+carrot|1f955
+pasta|1f35d
+spaghetti|1f35d
+rice|1f35a
+toilet paper|1f9fb
+paper towel|x-paper-towels
+kitchen roll|x-paper-towels
+napkin|1f9fb
+tissue|x-tissues
+kleenex|x-tissues
+laundry|1f9fa
+detergent|1f9fa
+dish soap|1f9f4
+washing-up|1f9f4
+bleach|1f9f4
+cleaner|1f9f4
+softener|1f9f4
+soap|1f9fc
+shampoo|1f9f4
+toothpaste|1faa5
+bread|1f35e
+baguette|1f956
+pita|1fad3
+tomato|1f345
+banana|1f34c
+orange|1f34a
+lemon|1f34b
+grape|1f347
+strawberr|1f353
+watermelon|1f349
+melon|1f348
+avocado|1f951
+onion|1f9c5
+garlic|1f9c4
+lettuce|1f96c
+salad|1f96c
+cucumber|1f952
+pepper|1fad1
+mushroom|1f344
+corn|1f33d
+chicken|1f357
+meat|1f969
+beef|1f969
+steak|1f969
+fish|1f41f
+tuna|1f41f
+salmon|1f41f
+chocolate|1f36b
+biscuit|1f36a
+cookie|1f36a
+cake|1f370
+honey|1f36f
+candy|1f36c
+sweets|1f36c
+sugar|1f36c
+salt|1f9c2
+sesame oil|x-sesame-oil
+olive oil|1fad2
+oil|x-oil
+olive|1fad2
+wine|1f377
+beer|1f37a
+juice|1f9c3
+soda|1f964
+coke|1f964
+ice cream|1f368
+cereal|1f963
+diaper|1f476
+nappies|1f476
+canned|1f96b
+tin|1f96b
+sauce|1f96b
+hummus|1fad8
+chickpea|1fad8
+bean|1fad8
+flour|1f33e
+pizza|1f355
+sponge|1f9fd

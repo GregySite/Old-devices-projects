@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dashboard settings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Safari iOS 9 compatible (also opened from the iPad): no gap, no CSS variables */
+* { -webkit-box-sizing: border-box; box-sizing: border-box; }
+body { margin: 0; padding: 16px 16px 90px; background: #0f1218; color: #e8ecf1; font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 17px; -webkit-text-size-adjust: 100%; }
+.wrap { max-width: 720px; margin: 0 auto; }
+.top { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-align: center; -webkit-align-items: center; align-items: center; margin-bottom: 14px; }
+.top h1 { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; font-size: 22px; margin: 0; }
+.back { color: #6fb1ff; text-decoration: none; font-size: 16px; padding: 10px 0 10px 12px; }
+.addr { background: #141923; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 14px; color: #9aa6b8; }
+.addr b { color: #e8ecf1; word-break: break-all; }
+section { background: #141923; border-radius: 12px; padding: 4px 14px 12px; margin-bottom: 14px; }
+h2 { font-size: 14px; margin: 14px 0 6px; color: #9aa6b8; text-transform: uppercase; letter-spacing: 1px; }
+label.f { display: block; margin: 12px 0 4px; color: #9aa6b8; font-size: 14px; }
+input[type=text], input[type=password], input[type=number], input[type=time], select { width: 100%; height: 44px; border: 1px solid #2a3344; border-radius: 8px; background: #0f1218; color: #e8ecf1; font-size: 17px; padding: 0 12px; -webkit-appearance: none; }
+button { height: 44px; border: 0; border-radius: 8px; background: #2b6cb0; color: #fff; font-size: 16px; padding: 0 16px; cursor: pointer; -webkit-appearance: none; }
+button.sec { background: #2a3344; }
+button.del { background: #7b2d2d; padding: 0 12px; }
+.row { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-align: center; -webkit-align-items: center; align-items: center; }
+.row > * { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; }
+.row > button { -webkit-box-flex: 0; -webkit-flex: 0 0 auto; flex: 0 0 auto; margin-left: 8px; }
+.row > .half + .half { margin-left: 10px; }
+/* interrupteurs */
+.sw { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-align: center; -webkit-align-items: center; align-items: center; padding: 11px 0; border-bottom: 1px solid #1f2633; cursor: pointer; }
+.sw:last-child { border-bottom: 0; }
+.sw .t { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; padding-right: 12px; }
+.sw .t small { display: block; color: #5f6b7d; font-size: 13px; margin-top: 2px; }
+.sw input { display: none; }
+.sw .k { width: 52px; height: 30px; border-radius: 15px; background: #3a4455; position: relative; -webkit-flex-shrink: 0; flex-shrink: 0; }
+.sw .k:after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 12px; background: #fff; -webkit-transition: left .15s; transition: left .15s; }
+.sw input:checked + .k { background: #48bb78; }
+.sw input:checked + .k:after { left: 25px; }
+.sub { padding-left: 14px; border-left: 2px solid #2a3344; margin: 4px 0 6px; }
+.dim { opacity: .45; }
+.feed { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-align: center; -webkit-align-items: center; align-items: center; padding: 8px 0; border-bottom: 1px solid #1f2633; }
+.feed .n { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; min-width: 0; padding-right: 8px; }
+.feed .n small { display: block; color: #5f6b7d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.feed button { margin-left: 6px; }
+.muted { color: #9aa6b8; font-size: 14px; }
+.res { background: #0f1218; border-radius: 8px; margin-top: 8px; }
+.res div { padding: 10px 12px; border-bottom: 1px solid #1f2633; cursor: pointer; }
+.actions button, button.wide { width: 100%; margin-top: 10px; }
+.tile { padding: 4px 0 10px; border-bottom: 1px solid #1f2633; }
+.grp-ed { background: #0f1218; border-radius: 10px; padding: 10px; margin-top: 10px; }
+.grp-ed .row select { -webkit-box-flex: 0; -webkit-flex: 0 0 130px; flex: 0 0 130px; margin-left: 8px; }
+.grp-ed .g-ids { margin-top: 8px; }
+.chk { display: inline-block; margin: 4px 6px 4px 0; padding: 8px 12px; border-radius: 18px; background: #1b2230; font-size: 15px; cursor: pointer; }
+.chk input { margin-right: 6px; }
+.chk.on { background: #2b4c7e; }
+.cat { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-align: center; -webkit-align-items: center; align-items: center; border-bottom: 1px solid #1f2633; }
+.cat .sw { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; border-bottom: 0; }
+.cat .mv { background: transparent; color: #6fb1ff; padding: 0 8px; font-size: 20px; }
+.cat button { margin-left: 4px; }
+.tile .sw { border-bottom: 0; padding-bottom: 6px; }
+.tile.off input[type=text] { opacity: .45; }
+.ok { color: #68d391; }
+.bad { color: #fc8181; }
+ol.help { color: #9aa6b8; font-size: 14px; padding-left: 20px; margin: 8px 0 4px; line-height: 1.45; }
+#msg { position: fixed; left: 16px; right: 16px; bottom: 84px; padding: 12px 16px; border-radius: 10px; background: #2f855a; color: #fff; display: none; z-index: 10; }
+#msg.err { background: #9b2c2c; }
+#savebar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px; background: rgba(15,18,24,.96); border-top: 1px solid #1f2633; }
+#save { width: 100%; height: 52px; font-size: 18px; display: block; max-width: 720px; margin: 0 auto; }
+#save.dirty { background: #2f855a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>Settings</h1><a class="back" href="/">← Dashboard</a></div>
+<div class="addr" id="addr" style="display:none">From your phone (same Wi-Fi): <b id="addr-name"></b><br><span style="font-size:13px">or, if the name does not work on this phone: <b id="addr-url"></b></span></div>
+
+<section>
+  <h2>iPad screen</h2>
+  <label class="sw"><span class="t">Kiosk mode<small>The "Home" app opens at startup and comes back to the front if you leave it</small></span><input type="checkbox" id="k-on"><span class="k"></span></label>
+  <div id="k-sub" class="sub">
+    <label class="sw"><span class="t">Screen always on<small>Otherwise the iPad sleeps according to its usual setting</small></span><input type="checkbox" id="k-awake"><span class="k"></span></label>
+    <label class="sw"><span class="t">Turn the screen off at night<small>The screen turns off at the start time and back on at the end time</small></span><input type="checkbox" id="k-night"><span class="k"></span></label>
+    <div id="k-hours" class="row" style="padding-bottom:6px">
+      <div class="half"><label class="f">From</label><input type="time" id="k-from"></div>
+      <div class="half"><label class="f">To</label><input type="time" id="k-to"></div>
+    </div>
+  </div>
+  <p class="muted" id="k-state"></p>
+  <label class="sw"><span class="t">Turn the screen on only when someone is in front of it<small>The iPad's front camera, at very low resolution: nothing is recorded or sent. With no movement, the screen goes black; a movement, a touch or an alert wakes it. Paused during Shabbat. The room needs a little light.</small></span><input type="checkbox" id="pr-on"><span class="k"></span></label>
+  <label class="sw"><span class="t">Automatic brightness<small>Follows the sun at the weather location: bright by day, dimmed at night, with a smooth half-hour transition at sunrise and sunset</small></span><input type="checkbox" id="br-on"><span class="k"></span></label>
+  <div class="row"><select id="br-day" style="-webkit-flex:1;flex:1;margin-left:0;margin-right:5px"></select><select id="br-night" style="-webkit-flex:1;flex:1;margin-left:5px"></select></div>
+  <label class="f">Sleep after</label>
+  <select id="pr-min"><option value="0.5">30 seconds without movement</option><option value="1">1 minute</option><option value="2">2 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select>
+</section>
+
+<section>
+  <h2>What is shown</h2>
+  <label class="sw"><span class="t">Clock and date</span><input type="checkbox" id="d-clock"><span class="k"></span></label>
+  <label class="sw"><span class="t">Weather</span><input type="checkbox" id="d-weather"><span class="k"></span></label>
+  <label class="sw"><span class="t">Shopping list</span><input type="checkbox" id="d-keep"><span class="k"></span></label>
+  <label class="sw"><span class="t">Home (plugs, lights)</span><input type="checkbox" id="d-tuya"><span class="k"></span></label>
+  <label class="sw"><span class="t">Bottom band</span><input type="checkbox" id="news-on"><span class="k"></span></label>
+  <label class="sw"><span class="t">Settings button visible<small>Hidden: press and hold for 1 second at the bottom left of the screen to open the settings</small></span><input type="checkbox" id="d-gear"><span class="k"></span></label>
+  <label class="sw"><span class="t">Battery level<small>Small battery at the top right, green while the iPad is charging</small></span><input type="checkbox" id="d-batt"><span class="k"></span></label>
+  <label class="sw"><span class="t">Wi-Fi icon<small>At the top right: green if all is well (router or hotspot), orange if Wi-Fi works without internet, red and crossed out with no Wi-Fi</small></span><input type="checkbox" id="d-wifi"><span class="k"></span></label>
+  <label class="sw"><span class="t">Animated sky<small>The top band's background follows the weather: shooting stars at night, passing clouds, rain, snow, lightning, a shining sun</small></span><input type="checkbox" id="d-fx"><span class="k"></span></label>
+</section>
+
+<section>
+  <h2>Pikud HaOref alerts</h2>
+  <p class="muted" id="al-state"></p>
+  <label class="sw"><span class="t">Show alerts<small>Red screen (alert), orange (early warning), green (end), on top of everything, even during Shabbat</small></span><input type="checkbox" id="al-on"><span class="k"></span></label>
+  <label class="sw"><span class="t">With sound<small>Siren, even if the iPad is on silent (the iPad's volume matters). A touch on the alert screen mutes the sound.</small></span><input type="checkbox" id="al-sound"><span class="k"></span></label>
+  <label class="f">Zones, separated by commas, written as in the alerts ("ירושלים" covers the whole city, "ירושלים - דרום" only the south)</label>
+  <input id="al-zones" type="text" dir="rtl">
+  <label class="f">Time to reach the protected space (countdown)</label>
+  <select id="al-shelter"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">1 minute</option><option value="90">1 min 30 (Jerusalem)</option><option value="180">3 minutes</option></select>
+  <label class="f">Test the display (25 seconds, nothing is requested from Pikud HaOref)</label>
+  <div class="row"><button class="sec" data-action="alert_test_alarm" style="-webkit-flex:1;flex:1;margin-left:0">Alert</button><button class="sec" data-action="alert_test_early" style="-webkit-flex:1;flex:1">Early warning</button><button class="sec" data-action="alert_test_end" style="-webkit-flex:1;flex:1">End</button></div>
+  <p class="muted">A complement only: it replaces neither the Pikud HaOref app on your phone nor the sirens. Without Wi-Fi or internet, the iPad receives nothing.</p>
+</section>
+
+<section>
+  <h2>Shabbat and holidays mode</h2>
+  <p class="muted" id="sh-state"></p>
+  <select id="shabbat-mode">
+    <option value="auto">Automatic: from candle lighting to havdalah (Shabbat and holidays)</option>
+    <option value="on">On now, until the next end</option>
+    <option value="off">Off</option>
+  </select>
+  <p class="muted">While the mode is on, the iPad shows a Shabbat Shalom screen with no buttons at all: touching the screen controls nothing. These settings stay reachable from your phone.</p>
+</section>
+
+<section>
+  <h2>Clock</h2>
+  <label class="f">Time format</label>
+  <select id="clock-format"><option value="24">24-hour (14:05)</option><option value="12">12-hour (2:05 PM)</option></select>
+  <label class="f">Clock font</label>
+  <select id="clock-font">
+    <option value="rounded">Arial Rounded, bold</option>
+    <option value="avenir">Avenir Next, very thin</option>
+    <option value="futura">Futura, geometric</option>
+    <option value="didot">Didot, elegant</option>
+    <option value="helvetica">Helvetica Neue, thin (the old one)</option>
+  </select>
+</section>
+
+<section>
+  <h2>Weather</h2>
+  <div class="row"><input id="city-q" type="text" placeholder="City (e.g. London, Tel Aviv)"><button class="sec" id="city-btn">Search</button></div>
+  <button class="sec wide" id="locate-btn">📍 Locate me</button>
+  <div id="city-res" class="res"></div>
+  <p class="muted">Currently: <b id="city-cur"></b></p>
+  <label class="f">Place name shown</label>
+  <select id="city-lang">
+    <option value="local">In the country's language (e.g. תל אביב-יפו)</option>
+    <option value="en">In English (e.g. Tel Aviv-Yafo)</option>
+  </select>
+  <p class="muted" id="city-local-info"></p>
+  <label class="f">Indoor thermometer (Tuya), shown below the weather</label>
+  <select id="in-sensor"><option value="">Automatic (the first one found)</option><option value="none">None</option></select>
+  <label class="sw"><span class="t">Also show indoor humidity</span><input type="checkbox" id="in-hum"><span class="k"></span></label>
+  <label class="f">Forecast days shown</label>
+  <select id="w-days"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select>
+</section>
+
+<section>
+  <h2>Bottom band</h2>
+  <select id="band-mode">
+    <option value="auto">Automatic: Shabbat on Friday (start, parasha, end), hourly weather on other days</option>
+    <option value="hourly">Hourly weather, every day</option>
+    <option value="news">News (sources below)</option>
+  </select>
+  <p class="muted">Shabbat times computed for the weather location (Hebcal), 40 min before sunset in Jerusalem.</p>
+</section>
+
+<section>
+  <h2>News</h2>
+  <label class="f">Sources</label>
+  <div id="feeds"></div>
+  <div class="row" style="margin-top:10px"><select id="preset"><option value="">Add a known source…</option></select><button class="sec" id="preset-add">Add</button></div>
+  <div class="row" style="margin-top:8px"><input id="feed-url" type="text" placeholder="or an RSS feed address"><button class="sec" id="feed-add">Add</button></div>
+  <label class="f">Headlines per source</label><input id="news-max" type="number" min="1" max="30">
+  <label class="f">Scrolling speed</label>
+  <select id="news-speed"><option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option></select>
+  <label class="f">Words to exclude, separated by commas: a headline containing one of them is not shown</label>
+  <input id="news-excl" type="text" placeholder="e.g. football, celebrity, horoscope">
+</section>
+
+<section>
+  <h2>Shopping list (Google Keep)</h2>
+  <p class="muted" id="keep-state"></p>
+  <label class="f">Exact title of the note in Keep</label>
+  <input id="keep-title" type="text">
+  <label class="f">Quick items: one button per item on the iPad, grey if it is not in the list, orange if it is. Uncheck to hide without deleting.</label>
+  <label class="f">Number of buttons shown on the iPad (the first ones of the list below, ordered with ↑)</label>
+  <select id="cat-max"><option value="4">4</option><option value="6">6</option><option value="8">8 (recommended)</option><option value="10">10</option><option value="12">12</option></select>
+  <div id="cat" style="margin-top:8px"></div>
+  <div class="row" style="margin-top:8px"><input id="cat-new" type="text" placeholder="e.g. Water, Milk, Bread…"><button class="sec" id="cat-add">Add</button></div>
+  <p class="muted" style="font-size:12px">Icons: Twemoji (© Twitter, Inc. and contributors), CC-BY 4.0 licence. An item without a recognised icon is shown as text.</p>
+  <label class="sw"><span class="t">"Add an item" field<small>For a one-off item that has no button</small></span><input type="checkbox" id="keep-add"><span class="k"></span></label>
+  <input type="checkbox" id="keep-checked" style="display:none">
+</section>
+
+<section>
+  <h2>Home (Tuya plugs and lights)</h2>
+  <p class="muted" id="tuya-state"></p>
+  <label class="f">Access ID (also called Client ID)</label>
+  <input id="tuya-id" type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
+  <label class="f">Access Secret (also called Client Secret)</label>
+  <input id="tuya-secret" type="password" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
+  <label class="f">Project data center</label>
+  <select id="tuya-region">
+    <option value="eu">Central Europe (the most common in Europe and Israel)</option>
+    <option value="weu">Western Europe</option>
+    <option value="us">Western America</option>
+    <option value="eus">Eastern America</option>
+    <option value="in">India</option>
+    <option value="cn">China</option>
+  </select>
+  <label class="f">Refresh the devices' state every</label>
+  <select id="tuya-poll">
+    <option value="0">Automatic: as often as possible without exceeding the quota (recommended)</option>
+    <option value="120">2 minutes at the fastest</option><option value="300">5 minutes</option><option value="900">15 minutes</option>
+  </select>
+  <p class="muted" id="tuya-quota"></p>
+  <button class="wide" id="tuya-load">Save and load my devices</button>
+  <div id="grp-box" style="display:none">
+    <label class="f">Group buttons: big buttons at the top of the Home panel that turn several devices on or off at once</label>
+    <div id="grp"></div>
+    <button class="sec wide" id="grp-add">+ Add a group</button>
+    <label class="f" style="margin-top:18px">Devices shown one by one, smaller, below the groups</label>
+  </div>
+  <div id="tuya-devs"></div>
+  <ol class="help">
+    <li>On iot.tuya.com (free): Cloud → Development → Create Cloud Project, "Smart Home" type, same data center as above.</li>
+    <li>In the project, Overview tab: copy the Access ID and the Access Secret here.</li>
+    <li>Devices tab → Link App Account: scan the QR code with the Smart Life (or Tuya Smart) app, Me menu → scan icon.</li>
+    <li>Come back here and tap "Save and load my devices".</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Network name</h2>
+  <label class="f">The iPad's name, to open it from your phone (letters, digits, hyphens)</label>
+  <div class="row"><input id="net-name" type="text" autocapitalize="off" autocorrect="off" spellcheck="false"><span style="-webkit-flex:0 0 auto;flex:0 0 auto;padding-left:8px;color:#9aa6b8">.local</span></div>
+  <p class="muted">Works on iPhone and Mac; on Android, depending on the model. Tip: once the page is open on your phone, use "Add to Home Screen" to get an icon.</p>
+</section>
+
+<section class="actions">
+  <h2>Actions</h2>
+  <div class="row"><button class="sec" data-action="lock" style="-webkit-flex:1;flex:1;margin-left:0;margin-right:5px">🔒 Lock the iPad</button><button class="sec" data-action="wake" style="-webkit-flex:1;flex:1;margin-left:5px">☀️ Wake the screen</button></div>
+  <button class="sec" data-action="screen">📺 Receive the screen of a phone or a computer</button>
+  <p class="muted">The iPad waits and shows the addresses to use. Android phone: Larix Screencaster app, destination <b>rtmp://dashboard.local/live/screen</b> (or the address shown by the iPad). It goes back to the dashboard a few seconds after sending stops.</p>
+  <button class="sec" data-action="reload">Reload the iPad's screen</button>
+  <button class="sec" data-action="sync">Refresh weather, news and list now</button>
+  <button class="sec" data-action="restart">Restart the server</button>
+</section>
+</div>
+
+<div id="savebar"><button id="save">Save</button></div>
+<div id="msg"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var PRESETS = [
+    ['BBC News, top stories', 'https://feeds.bbci.co.uk/news/rss.xml'],
+    ['BBC News, world', 'https://feeds.bbci.co.uk/news/world/rss.xml'],
+    ['BBC News, technology', 'https://feeds.bbci.co.uk/news/technology/rss.xml'],
+    ['BBC News, science', 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml'],
+    ['The Guardian, world', 'https://www.theguardian.com/world/rss'],
+    ['NPR News', 'https://feeds.npr.org/1001/rss.xml'],
+    ['Ars Technica', 'https://feeds.arstechnica.com/arstechnica/index'],
+    ['The Times of Israel', 'https://www.timesofisrael.com/feed/'],
+    ['The Jerusalem Post', 'https://www.jpost.com/rss/rssfeedsfrontpage.aspx']
+  ];
+  var STATES = { on: 'Screen always on.', auto: 'Normal sleep.', night: 'Night pause in progress: screen off.' };
+  var cfg = null;
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function trim(s) { return String(s).replace(/^\s+|\s+$/g, ''); }
+  function api(method, path, body, cb) {
+    var x = new XMLHttpRequest(); x.open(method, path, true); x.timeout = 30000;
+    x.onreadystatechange = function () { if (x.readyState !== 4) return; var d = null; try { d = JSON.parse(x.responseText); } catch (e) {} cb(d && !d.error && x.status < 300 ? null : (d && d.error) || ('server unreachable (' + x.status + ')'), d); };
+    if (body) { x.setRequestHeader('Content-Type', 'application/json'); x.send(JSON.stringify(body)); } else x.send(null);
+  }
+  var msgTimer = null;
+  function msg(t, err) { var m = $('msg'); m.textContent = t; m.className = err ? 'err' : ''; m.style.display = 'block'; clearTimeout(msgTimer); msgTimer = setTimeout(function () { m.style.display = 'none'; }, 4000); }
+  function dirty() { $('save').className = 'dirty'; $('save').textContent = 'Save changes'; }
+
+  function refreshKioskUi() {
+    var on = $('k-on').checked;
+    $('k-sub').className = 'sub' + (on ? '' : ' dim');
+    $('k-hours').style.display = $('k-night').checked ? '' : 'none';
+  }
+
+  function renderFeeds() {
+    var h = '', i;
+    for (i = 0; i < cfg.rss.length; i++) {
+      var f = cfg.rss[i];
+      h += '<div class="feed"><div class="n">' + esc(f.name || '(automatic name)') + '<small>' + esc(f.url) + '</small></div>' +
+           '<button class="sec" data-test="' + i + '">Test</button><button class="del" data-del="' + i + '">✕</button></div>';
+    }
+    $('feeds').innerHTML = h || '<p class="muted">No sources.</p>';
+  }
+  function addFeed(name, url) {
+    url = trim(url);
+    if (!/^https?:\/\//.test(url)) { msg('Invalid address', true); return; }
+    for (var i = 0; i < cfg.rss.length; i++) if (cfg.rss[i].url === url) { msg('Already in the list', true); return; }
+    cfg.rss.push({ name: name || '', url: url }); renderFeeds(); dirty();
+  }
+  $('feeds').addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (t.getAttribute('data-del') !== null) { cfg.rss.splice(+t.getAttribute('data-del'), 1); renderFeeds(); dirty(); }
+    if (t.getAttribute('data-test') !== null) {
+      var f = cfg.rss[+t.getAttribute('data-test')]; t.textContent = '…';
+      api('GET', '/api/testfeed?url=' + encodeURIComponent(f.url), null, function (err, d) {
+        t.textContent = 'Tester';
+        if (err) msg('Feed unreachable: ' + err, true); else msg(d.source + ': "' + (d.titles[0] || '') + '"');
+      });
+    }
+  }, false);
+  // ----- quick items of the shopping list
+  function renderCat() {
+    var h = '', i, c = cfg.keep.catalog, shown = 0, max = +$('cat-max').value || 8;
+    for (i = 0; i < c.length; i++) {
+      if (c[i].on) shown++;
+      if (c[i].on && shown === max + 1) h += '<p class="muted" style="margin:10px 0 2px">Beyond ' + max + ': no button (shown only if they are in the list)</p>';
+      h += '<div class="cat"><label class="sw"><span class="t">' + esc(c[i].name) + '</span><input type="checkbox" data-con="' + i + '"' + (c[i].on ? ' checked' : '') + '><span class="k"></span></label>' +
+           '<button class="mv" data-up="' + i + '" title="Move up">↑</button><button class="del" data-cdel="' + i + '">✕</button></div>';
+    }
+    $('cat').innerHTML = h || '<p class="muted">No items.</p>';
+  }
+  function addCat() {
+    var parts = $('cat-new').value.split(','), i, j, added = 0;
+    for (i = 0; i < parts.length; i++) {
+      var n = trim(parts[i]), dup = false;
+      if (!n) continue;
+      for (j = 0; j < cfg.keep.catalog.length; j++) if (cfg.keep.catalog[j].name.toLowerCase() === n.toLowerCase()) dup = true;
+      if (dup) continue;
+      cfg.keep.catalog.push({ name: n, on: true }); added++;
+    }
+    $('cat-new').value = '';
+    if (added) { renderCat(); dirty(); }
+  }
+  $('cat-add').onclick = addCat;
+  $('cat-max').addEventListener('change', renderCat, false);
+  $('cat-new').addEventListener('keydown', function (ev) { if (ev.keyCode === 13) { ev.preventDefault(); addCat(); } }, false);
+  $('cat').addEventListener('click', function (ev) {
+    var t = ev.target, c = cfg.keep.catalog, i;
+    if (t.getAttribute('data-cdel') !== null) { c.splice(+t.getAttribute('data-cdel'), 1); renderCat(); dirty(); }
+    if (t.getAttribute('data-up') !== null) { i = +t.getAttribute('data-up'); if (i > 0) { var x = c[i]; c[i] = c[i - 1]; c[i - 1] = x; renderCat(); dirty(); } }
+  }, false);
+  $('cat').addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (t.getAttribute('data-con') !== null) { cfg.keep.catalog[+t.getAttribute('data-con')].on = t.checked; dirty(); }
+  }, false);
+
+  $('feed-add').onclick = function () { addFeed('', $('feed-url').value); $('feed-url').value = ''; };
+  $('preset-add').onclick = function () { var o = $('preset'); if (!o.value) return; addFeed(o.options[o.selectedIndex].text, o.value); o.value = ''; };
+  for (var p = 0; p < PRESETS.length; p++) { var opt = document.createElement('option'); opt.value = PRESETS[p][1]; opt.textContent = PRESETS[p][0]; $('preset').appendChild(opt); }
+
+  // list of suggested places (search or location): a tap picks the place
+  var SOURCES = { device: 'this device\'s location', ip: 'from the internet connection, approximate' };
+  function showPlaces(list) {
+    var h = '';
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      h += '<div data-i="' + i + '">' + (r.source ? '📍 ' : '') + esc(r.name) + ' <span class="muted">' + esc([r.region, r.country].filter(function (x) { return x; }).join(', ')) +
+           (r.source ? ' · ' + SOURCES[r.source] : '') + '</span></div>';
+    }
+    $('city-res').innerHTML = h || '<div class="muted">Place not found. Try another spelling or a nearby city.</div>';
+    $('city-res').onclick = function (ev) {
+      var el = ev.target; while (el && el.getAttribute && !el.getAttribute('data-i')) el = el.parentNode;
+      if (!el || !el.getAttribute) return;
+      var r = list[+el.getAttribute('data-i')];
+      cfg.city = r.name; cfg.lat = r.lat; cfg.lon = r.lon;
+      $('city-cur').textContent = r.name + ' (' + [r.region, r.country].filter(function (x) { return x; }).join(', ') + ')';
+      $('city-res').innerHTML = ''; dirty();
+      msg('Place chosen: tap "Save" to apply it.');
+    };
+  }
+  $('city-btn').onclick = function () {
+    var q = trim($('city-q').value); if (!q) return;
+    $('city-res').innerHTML = '<div>Recherche…</div>';
+    api('GET', '/api/geocode?q=' + encodeURIComponent(q), null, function (err, d) {
+      // unknown place or service unreachable: a plain grey message, no red error
+      if (err) { $('city-res').innerHTML = '<div class="muted">Place not found. Try another spelling or a nearby city.</div>'; return; }
+      showPlaces(d.results);
+    });
+  };
+  // Location: first the device's position (often refused by recent phones on an "http" page),
+  // otherwise the internet connection's position, computed by the iPad.
+  $('locate-btn').onclick = function () {
+    var done = false;
+    $('city-res').innerHTML = '<div>Localisation…</div>';
+    function byIp() {
+      if (done) return; done = true;
+      api('GET', '/api/locate', null, function (err, d) {
+        if (err) { $('city-res').innerHTML = ''; msg('Could not locate: ' + err, true); return; }
+        showPlaces(d.results);
+      });
+    }
+    if (!navigator.geolocation) { byIp(); return; }
+    var guard = setTimeout(byIp, 12000);
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      if (done) return; done = true; clearTimeout(guard);
+      api('GET', '/api/locate?lat=' + pos.coords.latitude + '&lon=' + pos.coords.longitude, null, function (err, d) {
+        if (err) { done = false; byIp(); return; }
+        showPlaces(d.results);
+      });
+    }, function () { clearTimeout(guard); byIp(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+  };
+
+  // any field change marks the page as modified
+  var inputs = document.querySelectorAll('input, select');
+  for (var j = 0; j < inputs.length; j++) {
+    inputs[j].addEventListener('change', function () { refreshKioskUi(); dirty(); }, false);
+  }
+
+  function collect() {
+    cfg.display = { clock: $('d-clock').checked, weather: $('d-weather').checked, keep: $('d-keep').checked, tuya: $('d-tuya').checked, gear: $('d-gear').checked, battery: $('d-batt').checked, wifi: $('d-wifi').checked, fx: $('d-fx').checked };
+    cfg.news.enabled = $('news-on').checked; cfg.news.max = +$('news-max').value || 8; cfg.news.speed = $('news-speed').value;
+    cfg.news.exclude = $('news-excl').value.split(',').map(trim).filter(function (s) { return s; });
+    cfg.weather = { days: +$('w-days').value || 5 };
+    cfg.clock_font = $('clock-font').value;
+    cfg.clock_format = $('clock-format').value;
+    cfg.city_lang = $('city-lang').value;
+    cfg.band = $('band-mode').value;
+    cfg.presence = { enabled: $('pr-on').checked, minutes: +$('pr-min').value || 5 };
+    cfg.bright = { enabled: $('br-on').checked, day: +$('br-day').value, night: +$('br-night').value };
+    cfg.net_name = trim($('net-name').value).toLowerCase();
+    cfg.shabbat_mode = $('shabbat-mode').value;
+    cfg.alert = { enabled: $('al-on').checked, sound: $('al-sound').checked, shelter: +$('al-shelter').value || 90,
+                  zones: $('al-zones').value.split(',').map(trim).filter(function (x) { return x; }) };
+    cfg.keep.max_chips = +$('cat-max').value || 8;
+    cfg.keep.note_title = $('keep-title').value; cfg.keep.show_checked = $('keep-checked').checked; cfg.keep.allow_add = $('keep-add').checked;
+    cfg.tuya = collectTuya();
+    cfg.kiosk = { enabled: $('k-on').checked, screen_on: $('k-awake').checked,
+                  night: { enabled: $('k-night').checked, from: $('k-from').value || '23:00', to: $('k-to').value || '07:00' } };
+    return cfg;
+  }
+
+  // ----- Tuya
+  var REGIONS = { eu: 1, weu: 1, us: 1, eus: 1, 'in': 1, cn: 1 };
+  function hhmm(t) { var d = new Date(t * 1000); return (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes(); }
+  function renderTuya(t) {
+    $('tuya-id').value = t.access_id || '';
+    $('tuya-secret').value = '';
+    $('tuya-secret').placeholder = t.has_secret ? 'Saved (leave empty to keep it)' : '';
+    $('tuya-region').value = REGIONS[t.region] ? t.region : 'eu';
+    $('tuya-poll').value = String(t.poll || 0);
+    function dur(s) { return s < 90 ? s + ' s' : Math.round(s / 60) + ' min'; }
+    $('tuya-quota').textContent = t.configured ? 'Tuya calls this month: ' + (t.calls || 0) + ' of ' + t.quota +
+      ' (free trial limit). Current refresh: every ' + dur(t.poll_now) + '.' : '';
+    var st = $('tuya-state');
+    if (!t.configured) { st.className = 'muted'; st.textContent = 'Not connected yet.'; }
+    else if (t.error) { st.className = 'bad'; st.textContent = 'Error: ' + t.error; }
+    else if (t.at) { st.className = 'ok'; st.textContent = 'Connected. ' + t.tiles.length + ' switch(es) found, last read at ' + hhmm(t.at) + '.'; }
+    else { st.className = 'muted'; st.textContent = 'Credentials saved, devices not read yet.'; }
+    var h = '', i;
+    for (i = 0; i < t.tiles.length; i++) {
+      var x = t.tiles[i];
+      h += '<div class="tile' + (x.hidden ? ' off' : '') + '" data-tile="' + esc(x.id) + '">' +
+           '<label class="sw"><span class="t">' + x.icon + ' ' + esc(x.name) + '<small>' + (x.online ? 'online' : 'offline') + '</small></span>' +
+           '<input type="checkbox" class="t-show"' + (x.hidden ? '' : ' checked') + '><span class="k"></span></label>' +
+           '<label class="sw"><span class="t">Timer<small>A tap offers On, Off, 15, 30, 60, 90 min or 2 h</small></span>' +
+           '<input type="checkbox" class="t-timer"' + (x.timer ? ' checked' : '') + '><span class="k"></span></label>' +
+           '<input type="text" class="t-name" placeholder="Name shown on the iPad (optional)" value="' + esc(x.label) + '"></div>';
+    }
+    if (t.configured && t.at && !t.tiles.length) h = '<p class="muted">No switchable device found. Is the app account linked to the project (step 3)?</p>';
+    $('tuya-devs').innerHTML = h;
+    // the group editor needs the device list
+    var sel = $('in-sensor'), j;
+    while (sel.options.length > 2) sel.remove(2);
+    for (j = 0; j < (t.sensors || []).length; j++) { var op = document.createElement('option'); op.value = t.sensors[j].id; op.textContent = t.sensors[j].name; sel.appendChild(op); }
+    sel.value = t.indoor || ''; $('in-hum').checked = t.indoor_hum !== false;
+    grpTiles = t.tiles || [];
+    grpReady = grpTiles.length > 0;
+    $('grp-box').style.display = grpReady ? '' : 'none';
+    if (grpReady) renderGroups(t.groups || []);
+  }
+  // ----- groups ("Eteindre chambres + sdb", "Allumer salon"...)
+  var grpTiles = [], grpReady = false;
+  function renderGroups(groups) {
+    var h = '', i, j;
+    for (i = 0; i < groups.length; i++) {
+      var g = groups[i], sel = {};
+      for (j = 0; j < (g.ids || []).length; j++) sel[g.ids[j]] = 1;
+      h += '<div class="grp-ed"><div class="row"><input type="text" class="g-name" placeholder="Button name, e.g. Bedrooms off" value="' + esc(g.name || '') + '">' +
+           '<select class="g-act"><option value="off"' + (g.action === 'on' ? '' : ' selected') + '>Turn off</option><option value="on"' + (g.action === 'on' ? ' selected' : '') + '>Turn on</option></select>' +
+           '<button class="del" data-gdel="' + i + '">✕</button></div><div class="g-ids">';
+      for (j = 0; j < grpTiles.length; j++) {
+        var x = grpTiles[j], on = !!sel[x.id];
+        h += '<label class="chk' + (on ? ' on' : '') + '"><input type="checkbox" value="' + esc(x.id) + '"' + (on ? ' checked' : '') + '>' + esc(x.label || x.name) + '</label>';
+      }
+      h += '</div></div>';
+    }
+    $('grp').innerHTML = h || '<p class="muted">No groups yet.</p>';
+  }
+  function readGroups() {
+    var out = [], els = $('grp').querySelectorAll('.grp-ed'), i, j;
+    for (i = 0; i < els.length; i++) {
+      var ids = [], cbs = els[i].querySelectorAll('.g-ids input');
+      for (j = 0; j < cbs.length; j++) if (cbs[j].checked) ids.push(cbs[j].value);
+      out.push({ name: trim(els[i].querySelector('.g-name').value), action: els[i].querySelector('.g-act').value, ids: ids });
+    }
+    return out;
+  }
+  $('grp-add').onclick = function () { var g = readGroups(); g.push({ name: '', action: 'off', ids: [] }); renderGroups(g); dirty(); };
+  $('grp').addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (t.getAttribute('data-gdel') !== null) { var g = readGroups(); g.splice(+t.getAttribute('data-gdel'), 1); renderGroups(g); dirty(); }
+  }, false);
+  $('grp').addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (t.parentNode && / ?chk/.test(t.parentNode.className)) t.parentNode.className = 'chk' + (t.checked ? ' on' : '');
+    dirty();
+  }, false);
+  $('grp').addEventListener('input', function () { dirty(); }, false);
+
+  function collectTuya() {
+    var tiles = {}, els = $('tuya-devs').querySelectorAll('.tile'), i;
+    for (i = 0; i < els.length; i++) {
+      tiles[els[i].getAttribute('data-tile')] = { hide: !els[i].querySelector('.t-show').checked, name: trim(els[i].querySelector('.t-name').value),
+                                                  timer: els[i].querySelector('.t-timer').checked };
+    }
+    var out = { access_id: trim($('tuya-id').value), access_secret: $('tuya-secret').value, region: $('tuya-region').value,
+                poll: +$('tuya-poll').value || 0 };
+    if (els.length) out.tiles = tiles;
+    if (grpReady) out.groups = readGroups();
+    out.indoor = $('in-sensor').value; out.indoor_hum = $('in-hum').checked;
+    return out;
+  }
+  // dynamically created fields: a single listener on the container
+  $('tuya-devs').addEventListener('change', function (ev) {
+    var el = ev.target; while (el && el !== this && !el.getAttribute('data-tile')) el = el.parentNode;
+    if (el && el !== this) el.className = 'tile' + (el.querySelector('.t-show').checked ? '' : ' off');
+    dirty();
+  }, false);
+  $('tuya-load').onclick = function () {
+    var b = this;
+    if (!trim($('tuya-id').value)) { msg('Enter the Access ID', true); return; }
+    b.disabled = true; b.textContent = 'Connecting to Tuya…';
+    api('POST', '/api/settings', collect(), function (err, d) {
+      if (err) { b.disabled = false; b.textContent = 'Save and load my devices'; msg('Error: ' + err, true); return; }
+      fill(d.config); $('save').className = ''; $('save').textContent = 'Saved ✓';
+      api('POST', '/api/tuya/refresh', {}, function (err2, d2) {
+        b.disabled = false; b.textContent = 'Save and load my devices';
+        if (err2) { msg('Tuya: ' + err2, true); api('GET', '/api/settings', null, function (e3, d3) { if (!e3) fill(d3); }); return; }
+        fill(d2.config);
+        msg('Devices loaded. Uncheck the ones not to show, then Save.');
+      });
+    });
+  };
+
+  $('save').onclick = function () {
+    $('save').disabled = true;
+    api('POST', '/api/settings', collect(), function (err, d) {
+      $('save').disabled = false;
+      if (err) { msg('Error: ' + err, true); return; }
+      $('save').className = ''; $('save').textContent = 'Saved ✓';
+      fill(d.config);
+      msg('Saved. The iPad applies the changes within a minute.');
+    });
+  };
+
+  var actBtns = document.querySelectorAll('[data-action]');
+  for (var a = 0; a < actBtns.length; a++) {
+    actBtns[a].onclick = function () {
+      var act = this.getAttribute('data-action');
+      if (act === 'restart' && !confirm('Restart the server? The page will be unavailable for a few seconds.')) return;
+      api('POST', '/api/action', { action: act }, function (err, d) { if (err) msg('Error: ' + err, true); else msg(d.message); });
+    };
+  }
+
+  function fill(d) {
+    cfg = d;
+    if (d.address) { $('addr').style.display = ''; $('addr-url').textContent = d.address + '/settings'; $('addr-name').textContent = 'http://' + (d.net_name || 'dashboard') + '.local/settings'; }
+    $('net-name').value = d.net_name || 'dashboard';
+    $('k-on').checked = !!d.kiosk.enabled; $('k-awake').checked = !!d.kiosk.screen_on; $('k-night').checked = !!d.kiosk.night.enabled;
+    $('k-from').value = d.kiosk.night.from || '23:00'; $('k-to').value = d.kiosk.night.to || '07:00';
+    $('k-state').textContent = d.kiosk.enabled ? (STATES[d.kiosk.state] || '') : 'Kiosk mode off: the iPad works normally.';
+    $('d-clock').checked = !!d.display.clock; $('d-weather').checked = !!d.display.weather; $('d-keep').checked = !!d.display.keep; $('d-tuya').checked = !!d.display.tuya; $('d-gear').checked = d.display.gear !== false; $('d-batt').checked = d.display.battery !== false; $('d-wifi').checked = d.display.wifi !== false; $('d-fx').checked = d.display.fx !== false;
+    $('news-on').checked = !!d.news.enabled; $('news-max').value = d.news.max; $('news-speed').value = d.news.speed; $('news-excl').value = (d.news.exclude || []).join(', ');
+    $('city-cur').textContent = d.city + ' (' + d.lat + ', ' + d.lon + ')';
+    $('w-days').value = String(d.weather.days || 5);
+    $('clock-font').value = d.clock_font || 'avenir';
+    $('clock-format').value = d.clock_format || '24';
+    $('city-lang').value = d.city_lang || 'local';
+    $('city-local-info').textContent = d.city_local ? 'In the country\'s language: ' + d.city_local
+      : 'Name in the country\'s language: not found yet (looked up after saving, when the iPad has internet); otherwise the English name stays on screen.';
+    $('band-mode').value = d.band || 'auto';
+    var pr = d.presence || {}; $('pr-on').checked = !!pr.enabled; $('pr-min').value = String(pr.minutes || 5);
+    var br = d.bright || {}, bo = function (lbl) { var h = '', v; for (v = 10; v <= 100; v += 10) h += '<option value="' + v + '">' + lbl + ': ' + v + ' %</option>'; return h; };
+    $('br-day').innerHTML = bo('Day'); $('br-night').innerHTML = bo('Night');
+    $('br-on').checked = br.enabled !== false; $('br-day').value = String(br.day || 80); $('br-night').value = String(br.night || 30);
+    if (!$('br-night').value) $('br-night').value = '30';
+    var sh = d.shabbat || {}, nx = d.shabbat_next || {};
+    $('shabbat-mode').value = sh.force ? 'on' : (sh.mode || 'auto');
+    var al = d.alert || {}, als = al.state || {};
+    $('al-on').checked = al.enabled !== false; $('al-sound').checked = al.sound !== false;
+    $('al-zones').value = (al.zones || []).join(', '); $('al-shelter').value = String(al.shelter || 90);
+    var lastOk = als.last_ok ? new Date(als.last_ok * 1000) : null;
+    $('al-state').textContent = al.enabled === false ? 'Alerts off.'
+      : (als.feed_ok === false ? '⚠️ Official feed unreachable right now.' : 'Monitoring on, every 2 seconds.') +
+        (lastOk ? ' Last successful read: ' + lastOk.getHours() + ':' + (lastOk.getMinutes() < 10 ? '0' : '') + lastOk.getMinutes() + '.' : '') +
+        (als.level && als.level !== 'none' ? ' Alert in progress!' : '');
+    function fdate(x) { if (!x) return ''; var p = x.split(/[- ]/); var j = new Date(+p[0], +p[1] - 1, +p[2]).getDay();
+      return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][j] + ' ' + (+p[2]) + '/' + (+p[1]) + ' at ' + p[3]; }
+    $('sh-state').textContent = sh.active
+      ? 'In progress: ' + (sh.title || '') + (sh.label && sh.label !== 'Shabbat' ? ' (' + sh.label + ')' : '') + (sh.havdalah ? ', ends at ' + sh.havdalah : '') + '.'
+      : (nx.candles ? 'Next candle lighting: ' + fdate(nx.candles) + (nx.havdalah ? ' · ends: ' + fdate(nx.havdalah) : '') + '.' : 'Times not loaded yet.');
+    $('keep-title').value = d.keep.note_title; $('keep-checked').checked = !!d.keep.show_checked; $('keep-add').checked = !!d.keep.allow_add;
+    $('keep-state').textContent = d.keep.enabled ? 'Connected to the account ' + d.keep.email : 'Not connected to Google yet.';
+    renderTuya(d.tuya);
+    $('cat-max').value = String(d.keep.max_chips || 8);
+    renderCat();
+    renderFeeds(); refreshKioskUi();
+  }
+
+  api('GET', '/api/settings', null, function (err, d) {
+    if (err) { msg('Server unreachable: ' + err, true); return; }
+    fill(d);
+  });
+})();
+</script>
+</body>
+</html>

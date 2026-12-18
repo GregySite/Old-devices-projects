@@ -1,0 +1,469 @@
+/* Target: Safari iOS 9, iPad 1024x768 CSS px in landscape. No CSS variables, no grid, no gap.
+   "Readable from afar" layout: time + weather band at the top, shopping and home below. */
+* { margin: 0; padding: 0; -webkit-box-sizing: border-box; box-sizing: border-box; -webkit-tap-highlight-color: rgba(0,0,0,0); }
+html, body { height: 100%; width: 100%; overflow: hidden; background: #0f1218; color: #e8ecf1;
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-user-select: none; -webkit-text-size-adjust: none; }
+
+#app { position: absolute; top: 0; left: 0; right: 0; bottom: 64px;
+  display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column; }
+
+/* ---------- top band: time + weather ---------- */
+#left { height: 212px; -webkit-flex-shrink: 0; flex-shrink: 0; padding: 0 22px 0 26px; background: #141923; border-bottom: 1px solid #1f2633;
+  display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-align: center; -webkit-align-items: center; align-items: center; }
+#clockbox { -webkit-flex-shrink: 0; flex-shrink: 0; padding-right: 24px; }   /* dates on the left (a centred version was tried and rejected) */
+#clock { font-size: 134px; font-weight: 200; line-height: 1; margin-left: -4px; white-space: nowrap; }
+/* each digit in a fixed-width cell (otherwise the time would shift on every change), which hides any overflow */
+#clock .dg { display: inline-block; position: relative; overflow: hidden; width: 0.56em; height: 1.08em; vertical-align: top; }
+#clock .dv { position: absolute; left: 0; top: 0; width: 100%; text-align: center; line-height: 1.08em; }
+#clock .dg.roll .dv { -webkit-transition: -webkit-transform .6s cubic-bezier(.3,.7,.3,1), opacity .6s; transition: transform .6s cubic-bezier(.3,.7,.3,1), opacity .6s; }
+#clock .ampm { display: inline-block; vertical-align: top; font-size: 0.2em; margin: 0.25em 0 0 0.12em; line-height: 1; letter-spacing: 1px; opacity: .75; }
+#clock .ampm:empty { display: none; }
+#clock .colon { display: inline-block; width: 0.22em; text-align: center; vertical-align: top; line-height: 1.02em; }
+/* clock fonts (built into iOS 9), chosen in the settings */
+.f-avenir #clock, .f-avenir #sh-clock { font-family: "Avenir Next", "Avenir", -apple-system, sans-serif; font-weight: 100; }
+.f-avenir #clock .dg { width: 0.55em; }
+.f-rounded #clock, .f-rounded #sh-clock { font-family: "Arial Rounded MT Bold", "Avenir Next", sans-serif; font-weight: 400; }
+.f-rounded #clock .dg { width: 0.58em; }
+.f-rounded #clock .colon { width: 0.26em; }
+.f-futura #clock, .f-futura #sh-clock { font-family: "Futura", "Avenir Next", sans-serif; font-weight: 500; }
+.f-futura #clock .dg { width: 0.54em; }
+.f-didot #clock, .f-didot #sh-clock { font-family: "Didot", "Bodoni 72", Georgia, serif; font-weight: 400; }
+.f-didot #clock .dg { width: 0.56em; }
+.f-helvetica #clock, .f-helvetica #sh-clock { font-family: "Helvetica Neue", Helvetica, sans-serif; font-weight: 200; }
+#date  { font-size: 23px; color: #9aa6b8; margin-top: 2px; }
+/* Hebrew date below the date: Hebrew above, French transcription below */
+/* Hebrew date on one line: Hebrew, then French transcription */
+#hdate { margin-top: 3px; line-height: 1.2; white-space: nowrap; }
+#hd-he, #hd-en { display: inline-block; vertical-align: baseline; }
+#hd-he { font-size: 18px; color: #a9cdf5; }
+#hd-en { font-size: 16px; color: #7f8b9d; }
+#hd-en:before { content: "·"; margin: 0 8px; color: #4a5568; }
+#hd-en:empty:before { content: none; }
+#sh-hdate { font-size: 22px; color: #a99e80; margin-top: 4px; }
+
+#weather { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; min-width: 0; height: 100%;
+  display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  -webkit-box-pack: justify; -webkit-justify-content: space-between; justify-content: space-between; }
+#w-now { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; min-width: 0; padding: 0 10px; text-align: center; }
+#w-city { font-size: 17px; color: #a9cdf5; font-weight: 600; letter-spacing: .5px; margin-bottom: -2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* iOS 9's Safari no longer enlarges emojis beyond a certain font size:
+   so they are drawn at 50 px and enlarged with a graphics zoom (transform), which works everywhere. */
+#w-icon { display: inline-block; font-size: 32px; line-height: 1; vertical-align: middle;
+  -webkit-transform: scale(2.2); transform: scale(2.2); -webkit-transform-origin: 50% 50%; transform-origin: 50% 50%;
+  margin: 0 30px 0 22px; }   /* 32 px x 2.2 = about 70 px: the size of the temperature digits (68 px) */
+#w-temp { font-size: 68px; font-weight: 300; vertical-align: middle; letter-spacing: -2px; }
+#w-desc { font-size: 21px; margin-top: 2px; }
+#w-in { font-size: 17px; color: #e9d9a6; margin-top: 6px; white-space: nowrap; }
+#w-in b { font-weight: 600; color: #f6e7b8; }
+#w-in .sep { color: #6f6550; margin: 0 8px; }
+#w-in.off { opacity: .5; }
+#w-extra { font-size: 15px; color: #9aa6b8; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* forecast column over the band's full height: days centred between the top icons and the sun/event line */
+#w-right { -webkit-flex-shrink: 0; flex-shrink: 0; height: 100%; box-sizing: border-box; padding: 25px 0 8px;
+  display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column; }
+/* below the days: sunrise / sunset and upcoming events */
+#w-more { -webkit-flex-shrink: 0; flex-shrink: 0; text-align: center; white-space: nowrap; }
+#w-sun { font-size: 15px; color: #9aa6b8; line-height: 20px; }
+#w-sun span { margin: 0 9px; }
+#w-sun .up { color: #e9d9a6; }
+#w-sun i { font-style: normal; margin-right: 6px; }
+#w-ev .ev { font-size: 14px; line-height: 19px; color: #c9d2df; overflow: hidden; text-overflow: ellipsis; max-width: 290px; margin: 0 auto; }
+#w-ev .ei { margin-right: 5px; }
+#w-ev .rain { color: #8ec5ff; }
+#w-ev .warn { color: #f0b67a; }
+#w-ev .cold { color: #a9d8f0; }
+#w-ev .holiday { color: #a9cdf5; }
+#w-days { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-flex: 1; -webkit-flex: 1; flex: 1;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center; }
+.w-day { width: 54px; text-align: center; padding: 6px 0; }
+.w-day span { display: block; }
+.w-day .d { font-size: 16px; color: #9aa6b8; text-transform: capitalize; }
+.w-day .i { font-size: 30px; line-height: 52px; -webkit-transform: scale(1.35); transform: scale(1.35); }
+.w-day .t { font-size: 20px; }
+.w-day .t small { display: block; font-size: 16px; color: #9aa6b8; }
+.w-day .p { font-size: 14px; color: #6fb1ff; height: 18px; margin-top: 2px; }
+
+/* ---------- below: shopping + home ---------- */
+#bottom { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; min-height: 0;
+  display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-orient: horizontal; -webkit-flex-direction: row; flex-direction: row; }
+.col { padding: 20px 24px 16px; position: relative; display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column; }
+/* narrow shopping list, the space goes to the devices */
+#center { width: 360px; -webkit-flex-shrink: 0; flex-shrink: 0; border-right: 1px solid #1f2633; }
+#right  { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; min-width: 0; background: #12161f; padding-left: 18px; padding-right: 18px; }
+
+.panel-title { font-size: 26px; font-weight: 600; margin-bottom: 10px;
+  display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-align: baseline; -webkit-align-items: baseline; align-items: baseline; }
+.panel-title #list-title { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; }
+.panel-title .muted { font-weight: 400; font-size: 18px; color: #f6ad55; }
+.panel-title { white-space: nowrap; }
+.panel-title #list-title { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+/* number of items to buy: a small orange badge next to the title */
+#list-count { display: inline-block; min-width: 30px; height: 30px; line-height: 30px; padding: 0 8px; margin: 0 10px 0 8px; border-radius: 15px;
+  background: #f6ad55; color: #1a1300; font-size: 18px; font-weight: 700; text-align: center; -webkit-align-self: center; align-self: center; box-sizing: border-box; }
+.muted { color: #9aa6b8; font-size: 15px; }
+.scroll { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.placeholder { color: #5f6b7d; font-size: 19px; line-height: 1.5; padding: 20px 4px; }
+
+/* shopping list: quick item buttons, grey = not in the list, lit orange = to buy */
+#list { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap;
+  -webkit-align-content: flex-start; align-content: flex-start; margin: 0 -4px; }
+#list .placeholder { width: 100%; padding-left: 4px; }
+.chip { position: relative; width: 33.333%; padding: 4px; cursor: pointer; }
+/* image at the top (always in colour), small name below; grey button if the item is not in the list */
+.chip .box { display: block; height: 88px; padding: 4px 4px 3px; border-radius: 16px; text-align: center; overflow: hidden;
+  background: #161b25; color: #6b7686; border: 1px solid #222a38; -webkit-transition: background .15s; transition: background .15s; }
+.chip .ci { display: block; width: 44px; height: 44px; margin: 4px auto 3px; }   /* image always in colour, only the button is greyed out */
+.chip .nm { display: block; font-size: 15px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* item without an image: bigger, centred name */
+.chip.noimg .box { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center; }
+.chip.noimg .nm { white-space: normal; font-size: 19px; }
+.chip.on .box { background: #dd6b20; border-color: #f6ad55; color: #fff; font-weight: 600; -webkit-box-shadow: 0 0 14px rgba(246,173,85,.35); box-shadow: 0 0 14px rgba(246,173,85,.35); }
+.chip.on .ci { opacity: 1; -webkit-filter: none; filter: none; }
+.chip.on.other .box { background: #b7791f; }
+/* "also in the list" items: compact, 2 per row, small image left of the name */
+.chip.other { width: 50%; padding: 3px; }
+.chip.other .box { height: 38px; padding: 0 6px 0 34px; display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center; text-align: left; border-radius: 12px; }
+.chip.other .ci { width: 22px; height: 22px; margin: 0 6px 0 0; -webkit-flex-shrink: 0; flex-shrink: 0; }
+.chip.other .nm { font-size: 14px; -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; min-width: 0; }
+.chip.other.noimg .nm { font-size: 14px; white-space: nowrap; }
+.chip.other.q .box { padding-right: 34px; }
+.chip.other .minus { top: 50%; margin-top: -12px; left: 6px; width: 24px; height: 24px; line-height: 20px; font-size: 17px; }
+.chip.other .qty { top: 50%; margin-top: -10px; height: 20px; line-height: 20px; font-size: 13px; min-width: 24px; }
+.chip.pending .box { opacity: .6; }
+/* quantities: [-] at the top left, "x3" badge at the top right */
+.chip .minus { position: absolute; left: 6px; top: 6px; width: 26px; height: 26px; line-height: 22px; border-radius: 13px; text-align: center;
+  font-size: 19px; font-weight: 700; font-style: normal; color: #fff; background: rgba(0,0,0,.3); border: 2px solid rgba(255,255,255,.65); }
+.chip .minus:active { background: rgba(0,0,0,.6); }
+.chip .qty { position: absolute; right: 6px; top: 7px; min-width: 26px; height: 22px; line-height: 22px; padding: 0 4px; border-radius: 11px;
+  background: #fff; color: #c05621; font-size: 15px; font-weight: 800; font-style: normal; text-align: center; }
+.chips-sep { width: 100%; padding: 12px 4px 2px; font-size: 14px; color: #9aa6b8; }
+
+/* (old checkbox list, kept for compatibility) */
+.item { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  min-height: 48px; padding: 6px 6px; border-bottom: 1px solid #1f2633; font-size: 20px; cursor: pointer; }
+.item:active { background: #1b2230; }
+.item .box { width: 28px; height: 28px; border: 2px solid #4a5568; border-radius: 8px; margin-right: 14px; -webkit-flex-shrink: 0; flex-shrink: 0; position: relative; }
+.item.done .box { background: #2f855a; border-color: #2f855a; }
+.item.done .box:after { content: ""; position: absolute; left: 8px; top: 3px; width: 8px; height: 14px; border: solid #fff; border-width: 0 3px 3px 0; -webkit-transform: rotate(45deg); transform: rotate(45deg); }
+.item.done .txt { color: #5f6b7d; text-decoration: line-through; }
+.item.pending { opacity: 0.5; }
+
+#add-form { display: -webkit-box; display: -webkit-flex; display: flex; margin-top: 12px; -webkit-flex-shrink: 0; flex-shrink: 0; }
+#add-input { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; height: 52px; border: 1px solid #2a3344; border-radius: 12px 0 0 12px; background: #0b0e13; color: #e8ecf1; font-size: 21px; padding: 0 16px; -webkit-appearance: none; outline: none; }
+#add-btn { width: 68px; height: 52px; border: 0; border-radius: 0 12px 12px 0; background: #2b6cb0; color: #fff; font-size: 32px; -webkit-appearance: none; }
+#add-btn:active { background: #2c5282; }
+
+/* Tuya devices: round buttons, green when on, black when off, name below */
+#devices { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap;
+  -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+  -webkit-align-content: center; align-content: center; margin: 0; overflow: hidden; }
+#devices .placeholder { width: 100%; padding-left: 6px; padding-right: 6px; }
+/* sizes computed by fitDevices() in app.js so that every button fits */
+.dev { width: 33.333%; padding: 4px 4px 12px; text-align: center; cursor: pointer; }
+.dev .btn { position: relative; display: block; margin: 0 auto 8px; border-radius: 50%; font-size: 92px; width: 1em; height: 1em;
+  background-color: #11151c; background-image: radial-gradient(circle at 35% 30%, #2b323f 0%, #141922 55%, #0a0d12 100%);
+  border: 1px solid #2a3344;
+  -webkit-box-shadow: inset 0 0.02em 0.03em rgba(255,255,255,.10), inset 0 -0.04em 0.08em rgba(0,0,0,.6), 0 0.04em 0.1em rgba(0,0,0,.55);
+          box-shadow: inset 0 0.02em 0.03em rgba(255,255,255,.10), inset 0 -0.04em 0.08em rgba(0,0,0,.6), 0 0.04em 0.1em rgba(0,0,0,.55);
+  -webkit-transition: background .2s, box-shadow .2s; transition: background .2s, box-shadow .2s; }
+/* power symbol drawn in CSS (ring open at the top + line), proportional to the button size */
+.pw { position: absolute; left: 50%; top: 50%; width: 0.38em; height: 0.38em; margin: -0.17em 0 0 -0.19em;
+  border: 0.05em solid #6b7686; border-top-color: transparent; border-radius: 50%; }
+.pw:after { content: ""; position: absolute; left: 50%; top: -0.13em; width: 0.05em; height: 0.2em; margin-left: -0.025em;
+  border-radius: 0.025em; background: #6b7686; }
+.dev:active .btn { border-color: #6b7a90; }
+.dev.on .btn { border-color: #68d391; background-color: #2f9e5b;
+  background-image: radial-gradient(circle at 35% 30%, #7be0a6 0%, #38b26b 45%, #1f7a45 100%);
+  -webkit-box-shadow: 0 0 0.22em rgba(72,187,120,.65), inset 0 0.03em 0.05em rgba(255,255,255,.35), inset 0 -0.04em 0.08em rgba(0,0,0,.3);
+          box-shadow: 0 0 0.22em rgba(72,187,120,.65), inset 0 0.03em 0.05em rgba(255,255,255,.35), inset 0 -0.04em 0.08em rgba(0,0,0,.3); }
+.dev.on .pw { border-color: #fff; border-top-color: transparent; }
+.dev.on .pw:after { background: #fff; }
+.dev .n { display: block; font-size: 16px; line-height: 1.15; color: #c9d1dc; word-wrap: break-word; }
+.dev.on .n { color: #e8ecf1; }
+.dev .n small { display: block; font-size: 0.85em; color: #9aa6b8; }
+.dev.on .n small { color: #9ae6b4; }
+.dev.err { opacity: 0.4; }
+.dev.pending .btn { opacity: 0.6; }
+#status { -webkit-flex-shrink: 0; flex-shrink: 0; min-height: 18px; }
+
+/* news band */
+#ticker { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: #0a0d12; border-top: 1px solid #1f2633; overflow: hidden; white-space: nowrap; }
+#ticker-inner { position: absolute; left: 0; top: 0; line-height: 64px; font-size: 24px; padding-left: 1024px; }
+#ticker-inner .src { color: #6fb1ff; font-weight: 600; margin: 0 14px 0 40px; }
+#ticker-inner .src:first-child { margin-left: 0; }
+/* fixed band (Shabbat or hourly weather) instead of scrolling news */
+#ticker-inner.band { left: 64px; right: 16px; padding-left: 0; white-space: nowrap; text-align: center; font-size: 22px; color: #c9d1dc; }
+#ticker-inner.shabbat { color: #e9d9a6; }
+#ticker-inner.shabbat b { color: #f6e7b8; font-weight: 600; }
+#ticker-inner.shabbat .star { color: #a9cdf5; margin-right: 14px; }
+#ticker-inner .sep { color: #5f6b7d; margin: 0 14px; }
+#ticker-inner.hourly { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-pack: justify; -webkit-justify-content: space-between; justify-content: space-between; }
+#ticker-inner .hr { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-box-align: center; -webkit-align-items: center; align-items: center; }
+#ticker-inner .hh { font-size: 15px; color: #8a96a8; margin-right: 6px; }
+#ticker-inner .hi { font-size: 22px; margin-right: 5px; }
+#ticker-inner .ht { font-size: 20px; color: #e8ecf1; }
+#ticker-inner .hp { font-size: 13px; color: #a9cdf5; margin-left: 4px; }
+
+/* panels hidden from the settings */
+#app.no-left #left, #app.no-center #center, #app.no-right #right { display: none; }
+#app.no-right #center { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; width: auto; }
+#app.no-right #center { border-right: 0; }
+/* neither shopping nor home: the time and weather take the whole screen */
+#app.no-center.no-right #bottom { display: none; }
+#app.no-center.no-right #left { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; height: auto; border-bottom: 0;
+  -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column; -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center; }
+#app.no-center.no-right #clockbox { padding: 0 0 30px; text-align: center; }
+#app.no-center.no-right #clock { font-size: 230px; }
+#app.no-center.no-right #date { font-size: 34px; }
+#app.no-center.no-right #weather { -webkit-box-flex: 0; -webkit-flex: 0 0 auto; flex: 0 0 auto; height: auto; }
+#app.no-center.no-right #w-now { padding-right: 50px; }
+
+/* access to the settings */
+#gear { position: absolute; left: 0; bottom: 0; width: 64px; height: 64px; line-height: 64px; text-align: center;
+  font-size: 26px; color: #5f6b7d; text-decoration: none; z-index: 5; background: #0a0d12; }
+#gear:active { color: #e8ecf1; }
+/* hidden: invisible touch area, long press to open (no iOS menu on the link) */
+#gear { -webkit-touch-callout: none; }
+/* opacity 0: also works for iOS's colour emoji (which "color: transparent" does not hide); the area stays touchable */
+#gear.hidden, #gear.hidden:active { opacity: 0; }
+
+/* group buttons: big round buttons, pastel red = turn off, pastel green = turn on, title below.
+   Size set by fitGroups() in app.js (font-size of the circle, the rest is in em). */
+#groups { display: -webkit-box; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap;
+  -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center; margin: 6px 0 0; -webkit-flex-shrink: 0; flex-shrink: 0;
+  padding-top: 12px; border-top: 1px solid #1f2633; }
+.grp { padding: 4px 4px 2px; text-align: center; cursor: pointer; }
+.grp .gi { position: relative; display: block; width: 1em; height: 1em; margin: 0 auto 8px; font-size: 112px; border-radius: 50%;
+  -webkit-transition: -webkit-filter .2s; transition: filter .2s; }
+.grp.g-off .gi { background-color: #e08585; background-image: radial-gradient(circle at 35% 30%, #fbd0cc 0%, #ec9a96 45%, #c96f6f 100%);
+  -webkit-box-shadow: 0 0 0.16em rgba(236,154,150,.4), inset 0 0.03em 0.05em rgba(255,255,255,.5), inset 0 -0.05em 0.1em rgba(0,0,0,.15);
+          box-shadow: 0 0 0.16em rgba(236,154,150,.4), inset 0 0.03em 0.05em rgba(255,255,255,.5), inset 0 -0.05em 0.1em rgba(0,0,0,.15); }
+.grp.g-on .gi { background-color: #84cfa3; background-image: radial-gradient(circle at 35% 30%, #d4f2df 0%, #9bdcb5 45%, #64ad85 100%);
+  -webkit-box-shadow: 0 0 0.16em rgba(155,220,181,.4), inset 0 0.03em 0.05em rgba(255,255,255,.5), inset 0 -0.05em 0.1em rgba(0,0,0,.15);
+          box-shadow: 0 0 0.16em rgba(155,220,181,.4), inset 0 0.03em 0.05em rgba(255,255,255,.5), inset 0 -0.05em 0.1em rgba(0,0,0,.15); }
+.grp .gi .pw { border-color: #fff; border-top-color: transparent; }
+.grp .gi .pw:after { background: #fff; }
+.grp .gn { display: block; font-size: 17px; font-weight: 600; line-height: 1.2; color: #e8ecf1; }
+.grp:active .gi { -webkit-transform: scale(.95); transform: scale(.95); }
+/* already in the wanted state (according to the last read): muted colour */
+.grp.done .gi { -webkit-filter: saturate(.3) brightness(.7); filter: saturate(.3) brightness(.7); -webkit-box-shadow: none; box-shadow: none; }
+.grp.done .gn { color: #9aa6b8; }
+.grp.pending .gi { opacity: .55; }
+
+/* timer (Doud) */
+#timer-pop { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 20; background: rgba(5,6,8,.75); }
+#timer-pop .card { position: absolute; left: 50%; top: 50%; width: 600px; margin-left: -300px; margin-top: -190px; padding: 26px 26px 20px;
+  background: #1b2230; border-radius: 22px; text-align: center; border: 1px solid #2a3344; }
+#timer-name { font-size: 32px; font-weight: 600; }
+#timer-state { font-size: 18px; margin: 6px 0 18px; }
+#timer-pop .trow { display: -webkit-box; display: -webkit-flex; display: flex; margin-bottom: 14px; }
+#timer-pop .trow button { -webkit-box-flex: 1; -webkit-flex: 1; flex: 1; height: 76px; margin: 0 7px; border: 0; border-radius: 16px;
+  background: #2a3344; color: #e8ecf1; font-size: 24px; font-weight: 600; -webkit-appearance: none; }
+#timer-pop .trow.dur button { margin: 0 5px; font-size: 21px; }
+#timer-pop .trow button.on { background: #2f9e5b; }
+#timer-pop .trow button.off { background: #050608; border: 2px solid #3a4455; }
+#timer-pop .trow button:active { opacity: .7; }
+#timer-pop .close { margin-top: 4px; height: 48px; padding: 0 40px; border: 0; border-radius: 12px; background: transparent; color: #9aa6b8; font-size: 18px; -webkit-appearance: none; }
+
+/* Shabbat and holidays mode: a plain, warm screen covering everything (touches control nothing) */
+#shabbat-screen { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 30; text-align: center;
+  background: #0d0f14; background-image: radial-gradient(circle at 50% 35%, #1d1a14 0%, #0d0f14 70%); color: #efe3bd; }
+#shabbat-screen.on { display: block; }
+#shabbat-screen .sh-in { position: absolute; left: 0; right: 0; top: 50%; -webkit-transform: translateY(-50%); transform: translateY(-50%); }
+#sh-title { font-size: 58px; font-weight: 300; letter-spacing: 1px; color: #f3e6bf; }
+#sh-label { font-size: 30px; color: #c9b98c; margin-top: 6px; min-height: 36px; }
+#sh-clock { font-size: 170px; line-height: 1.05; margin-top: 30px; color: #f6efd9; font-weight: 200; }
+#sh-date { font-size: 26px; color: #a99e80; }
+#sh-foot { margin-top: 40px; font-size: 26px; color: #c9b98c; }
+#sh-foot span + span:before { content: "·"; margin: 0 18px; color: #6f6550; }
+#sh-weather:empty:before, #sh-out:empty + #sh-weather:before { content: none; }
+/* Pikud HaOref alerts: above everything, blinking red (alert), orange (early warning), green (end) */
+#alert-screen { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 50; text-align: center; color: #fff; }
+#alert-screen.on { display: block; }
+#alert-screen.alarm { background: #b01e1e; -webkit-animation: alblink 1s infinite; animation: alblink 1s infinite; }
+#alert-screen.early { background: #c2600c; }
+#alert-screen.end   { background: #1f7a45; }
+@-webkit-keyframes alblink { 0%, 100% { background-color: #b01e1e; } 50% { background-color: #6e0f0f; } }
+@keyframes alblink { 0%, 100% { background-color: #b01e1e; } 50% { background-color: #6e0f0f; } }
+#alert-screen .al-in { position: absolute; left: 30px; right: 30px; top: 50%; -webkit-transform: translateY(-50%); transform: translateY(-50%); }
+#al-he { font-size: 54px; font-weight: 700; line-height: 1.15; }
+#al-text { font-size: 26px; margin-top: 12px; opacity: .95; }
+#al-areas { font-size: 24px; margin-top: 16px; opacity: .85; }
+#al-count { font-family: "Arial Rounded MT Bold", "Avenir Next", sans-serif; font-size: 150px; line-height: 1.1; margin-top: 20px; }
+#al-hint { font-size: 24px; opacity: .9; }
+/* emoji enlarged with zoom (iOS 9 caps the size of emojis) */
+#al-count .emo { display: inline-block; font-size: 40px; line-height: 1; -webkit-transform: scale(2.6); transform: scale(2.6); margin: 30px 0; }
+
+/* sleep: black screen above everything except alerts; a touch makes it go away */
+#sleep-screen { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 45; background: #000; }
+#sleep-screen.on { display: block; }
+
+/* blue + in the "Shopping" title (the "x to buy" counter sits just before it) */
+.panel-title #list-count { margin-right: 10px; }
+#add-open { display: inline-block; width: 38px; height: 38px; line-height: 36px; border-radius: 19px; text-align: center; cursor: pointer;
+  background: #2b6cb0; color: #fff; font-size: 30px; font-weight: 400; -webkit-align-self: center; align-self: center; }
+#add-open:active { background: #2c5282; }
+/* add window */
+#add-pop { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 25; background: rgba(5,6,8,.75); }
+#add-pop.on { display: block; }
+#add-pop .card { position: absolute; left: 50%; top: 90px; width: 560px; margin-left: -280px; padding: 22px 24px 14px; background: #1b2230;
+  border-radius: 20px; border: 1px solid #2a3344; text-align: center; }
+#add-pop .t { font-size: 24px; font-weight: 600; margin-bottom: 14px; }
+#add-pop #add-form { margin: 0; }
+#add-pop #add-btn { width: auto; padding: 0 22px; font-size: 20px; }
+#add-pop .close { margin-top: 10px; height: 44px; padding: 0 30px; border: 0; background: transparent; color: #9aa6b8; font-size: 18px; -webkit-appearance: none; }
+
+/* battery, discreet at the top right: the percentage is written inside the battery (filled by the kiosk app; hidden in a browser) */
+#topstat { position: absolute; top: 3px; right: 9px; z-index: 5; white-space: nowrap; }
+#batt { display: none; vertical-align: top; color: #6b7689; }
+#wifi { display: none; vertical-align: top; margin: 0 9px 0 0; height: 17px; }
+#wifi svg { display: block; }
+#wifi path { fill: none; stroke: #7fc99a; stroke-width: 2; stroke-linecap: round; }
+#wifi circle { fill: #7fc99a; }   /* connected (router or hotspot): green */
+#wifi .x { display: none; }
+#wifi.nonet path { stroke: #f0b67a; } #wifi.nonet circle { fill: #f0b67a; }
+#wifi.nonet .a3, #wifi.nonet .a2 { opacity: .35; }
+#wifi.off path { stroke: #e0787a; opacity: .45; } #wifi.off circle { fill: #e0787a; opacity: .45; }
+#wifi.off .x { display: inline; opacity: 1; stroke-width: 2.2; }
+#batt-ico { position: relative; display: inline-block; vertical-align: top; width: 30px; height: 15px;
+  border: 1px solid #6b7689; border-radius: 3px; }
+#batt-ico:after { content: ""; position: absolute; right: -4px; top: 4px; width: 2px; height: 7px; background: #6b7689; border-radius: 0 2px 2px 0; }
+#batt-fill { position: absolute; left: 1px; top: 1px; bottom: 1px; max-width: 28px; background: #6b7689; opacity: .35; border-radius: 2px; }
+#batt-pct { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-size: 11px; line-height: 15px; font-weight: bold; color: #aab4c4; }
+#batt-bolt { display: none; vertical-align: top; font-size: 12px; line-height: 17px; margin-right: 2px; }
+#batt.charging, #batt.charging #batt-ico { color: #7fc99a; border-color: #7fc99a; }
+#batt.charging #batt-ico:after, #batt.charging #batt-fill { background: #7fc99a; }
+#batt.charging #batt-pct { color: #bfe8cc; }
+#batt.charging #batt-bolt { display: inline-block; }
+#batt.low, #batt.low #batt-ico { color: #e0787a; border-color: #e0787a; }
+#batt.low #batt-ico:after, #batt.low #batt-fill { background: #e0787a; }
+#batt.low #batt-pct { color: #f2b3b4; }
+
+/* ---------- animated sky in the band (#fx, behind the time and weather) ---------- */
+#left { position: relative; overflow: hidden; }
+#left > #clockbox, #left > #weather { position: relative; z-index: 1; -webkit-transform: translateZ(0); }   /* layers: the sky stays behind */
+#fx { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+#fx i { position: absolute; display: block; -webkit-transform: translateZ(0); -webkit-backface-visibility: hidden; }
+/* saving power: the sky is still, and only animates 10 s per minute (#fx.live); rain and snow only appear then */
+#fx:not(.live) i { -webkit-animation-name: none !important; animation-name: none !important; }
+#fx .shoot, #fx .flash { -webkit-animation-name: none; }
+#fx.live .cloud, #fx.live .mist { -webkit-transition: -webkit-transform 10s linear; transition: transform 10s linear; }
+#fx .drop, #fx .flake { opacity: 0; -webkit-transition: opacity 1s; transition: opacity 1s; }
+#fx.live .drop, #fx.live .flake { opacity: 1; }
+
+#fx .star { width: 3px; height: 3px; border-radius: 3px; background: #fff; box-shadow: 0 0 4px rgba(255,255,255,.7);
+  -webkit-animation: fx-tw 3s ease-in-out infinite alternate; animation: fx-tw 3s ease-in-out infinite alternate; }
+@-webkit-keyframes fx-tw { from { opacity: .15; } to { opacity: 1; } }
+@keyframes fx-tw { from { opacity: .15; } to { opacity: 1; } }
+#fx .shoot { width: 220px; height: 3px; box-shadow: 0 0 6px rgba(255,255,255,.8); border-radius: 2px; background: -webkit-linear-gradient(left, rgba(255,255,255,0), rgba(255,255,255,.9));
+  background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,.9)); opacity: 0;
+  -webkit-animation: fx-shoot 1.4s ease-out forwards; animation: fx-shoot 1.4s ease-out forwards; }
+@-webkit-keyframes fx-shoot { 0% { opacity: 0; -webkit-transform: rotate(-24deg) translateX(0); } 15% { opacity: 1; } 100% { opacity: 0; -webkit-transform: rotate(-24deg) translateX(-420px); } }
+@keyframes fx-shoot { 0% { opacity: 0; transform: rotate(-24deg) translateX(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: rotate(-24deg) translateX(-420px); } }
+#fx .sunglow { right: 220px; top: -260px; width: 520px; height: 520px; border-radius: 260px;
+  background: -webkit-radial-gradient(center, circle, rgba(255,204,92,.34), rgba(255,204,92,0) 70%);
+  background: radial-gradient(circle, rgba(255,204,92,.34), rgba(255,204,92,0) 70%);
+  -webkit-animation: fx-pulse 9s ease-in-out infinite alternate; animation: fx-pulse 9s ease-in-out infinite alternate; }
+@-webkit-keyframes fx-pulse { from { opacity: .55; -webkit-transform: scale(.92); } to { opacity: 1; -webkit-transform: scale(1.08); } }
+@keyframes fx-pulse { from { opacity: .55; transform: scale(.92); } to { opacity: 1; transform: scale(1.08); } }
+#fx .rays { right: 330px; top: -150px; width: 300px; height: 300px; opacity: 1;
+  background: -webkit-repeating-radial-gradient(center, circle, rgba(255,214,120,.12) 0, rgba(255,214,120,.12) 6px, rgba(255,214,120,0) 6px, rgba(255,214,120,0) 22px);
+  border-radius: 150px; -webkit-animation: fx-spin 60s linear infinite; animation: fx-spin 60s linear infinite; }
+@-webkit-keyframes fx-spin { from { -webkit-transform: rotate(0); } to { -webkit-transform: rotate(360deg); } }
+@keyframes fx-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+#fx .cloud, #fx .mist { left: 0; width: 260px; height: 110px; border-radius: 110px;
+  background: -webkit-radial-gradient(center, ellipse, rgba(200,214,235,.30), rgba(200,214,235,0) 70%);
+  background: radial-gradient(ellipse, rgba(200,214,235,.30), rgba(200,214,235,0) 70%);
+  }
+#fx .mist { width: 520px; height: 120px; background: -webkit-radial-gradient(center, ellipse, rgba(200,210,225,.26), rgba(200,210,225,0) 70%); }
+@-webkit-keyframes fx-drift { from { -webkit-transform: translate3d(-560px, 0, 0); } to { -webkit-transform: translate3d(1100px, 0, 0); } }
+@keyframes fx-drift { from { transform: translate3d(-560px, 0, 0); } to { transform: translate3d(1100px, 0, 0); } }
+#fx .drop { top: -20px; width: 2px; height: 22px; border-radius: 1px; background: rgba(150,195,255,.65);
+  -webkit-animation: fx-fall .8s linear infinite; animation: fx-fall .8s linear infinite; }
+@-webkit-keyframes fx-fall { from { -webkit-transform: translate3d(0, 0, 0); } to { -webkit-transform: translate3d(-30px, 250px, 0); } }
+@keyframes fx-fall { from { transform: translate(0, 0); } to { transform: translate(-30px, 250px); } }
+#fx .flake { top: -10px; border-radius: 4px; background: rgba(255,255,255,.9);
+  -webkit-animation: fx-snow 8s linear infinite; animation: fx-snow 8s linear infinite; }
+@-webkit-keyframes fx-snow { 0% { -webkit-transform: translate(0, 0); } 50% { -webkit-transform: translate(18px, 115px); } 100% { -webkit-transform: translate(-6px, 235px); } }
+@keyframes fx-snow { 0% { transform: translate(0, 0); } 50% { transform: translate(18px, 115px); } 100% { transform: translate(-6px, 235px); } }
+#fx .flash { left: 0; top: 0; right: 0; bottom: 0; background: rgba(220,230,255,.0);
+  -webkit-animation: fx-flash .9s ease-out forwards; animation: fx-flash .9s ease-out forwards; }
+@-webkit-keyframes fx-flash { 0% { background: rgba(220,230,255,0); } 8% { background: rgba(220,230,255,.6); } 16% { background: rgba(220,230,255,.05); } 24% { background: rgba(220,230,255,.25); } 100% { background: rgba(220,230,255,0); } }
+@keyframes fx-flash { 0% { background: rgba(220,230,255,0); } 8% { background: rgba(220,230,255,.35); } 16% { background: rgba(220,230,255,.05); } 24% { background: rgba(220,230,255,.25); } 100% { background: rgba(220,230,255,0); } }
+/* sky background by time of day: night slightly bluer, day barely warmer */
+#fx.fx-night, #fx.fx-cloudsnight { background: -webkit-linear-gradient(top, rgba(36,56,120,.7), rgba(20,25,35,.1)); background: linear-gradient(to bottom, rgba(36,56,120,.7), rgba(20,25,35,.1)); }
+/* day: a real daytime (blue) sky, staying dark at the bottom for readability */
+#fx.fx-sun, #fx.fx-partly { background: -webkit-linear-gradient(top, rgba(85,155,230,.78), rgba(60,115,180,.30) 65%, rgba(20,25,35,0));
+  background: linear-gradient(to bottom, rgba(85,155,230,.78), rgba(60,115,180,.30) 65%, rgba(20,25,35,0)); }
+#fx.fx-clouds { background: -webkit-linear-gradient(top, rgba(120,135,160,.45), rgba(90,105,130,.18) 65%, rgba(20,25,35,0)); }
+#fx.fx-partly .cloud { background: -webkit-radial-gradient(center, ellipse, rgba(240,245,252,.55), rgba(235,240,250,0) 70%); }
+#fx.fx-rain, #fx.fx-storm { background: -webkit-linear-gradient(top, rgba(60,75,100,.45), rgba(20,25,35,0)); }
+#fx.fx-snow, #fx.fx-fog { background: -webkit-linear-gradient(top, rgba(150,160,180,.25), rgba(20,25,35,0)); }
+/* dawn and dusk: blue-violet sky at the top, pink-orange horizon at the bottom (#fx-horizon), stars half faded */
+#fx.ph-dawn, #fx.ph-dusk { background: -webkit-linear-gradient(top, rgba(48,52,110,.65), rgba(110,70,110,.35) 60%, rgba(20,25,35,0)); }
+#fx-horizon { position: absolute; left: -10%; right: -10%; bottom: -60px; height: 170px; border-radius: 50%;
+  background: -webkit-radial-gradient(center, ellipse, rgba(255,150,90,.55), rgba(255,110,120,.25) 45%, rgba(255,110,120,0) 72%);
+  background: radial-gradient(ellipse, rgba(255,150,90,.55), rgba(255,110,120,.25) 45%, rgba(255,110,120,0) 72%);
+  -webkit-transition: opacity 50s linear; transition: opacity 50s linear; }
+#fx.ph-dusk #fx-horizon { background: -webkit-radial-gradient(center, ellipse, rgba(255,120,70,.6), rgba(200,80,130,.28) 45%, rgba(200,80,130,0) 72%); }
+#fx.ph-dawn .sunglow, #fx.ph-dusk .sunglow { top: auto; bottom: -330px; }
+#fx.ph-dawn .rays, #fx.ph-dusk .rays { display: none; }
+#fx.fx-partly .sunglow { background: -webkit-radial-gradient(center, circle, rgba(255,214,110,.5), rgba(255,214,110,0) 70%); }
+/* crisp clouds: a drawn cloud shape (rounded base + two bumps), plain colour barely softened,
+   instead of blurry blobs. The mist (.mist) stays blurry on purpose. */
+/* clouds with depth: each part is lit from above (light gradient -> colour -> shadow at the bottom),
+   soft drop shadow below, and three depth planes (far: small, pale, slow; near: big, crisp, fast). */
+#fx .cloud { height: 46px; border-radius: 46px; background-color: rgb(205,215,232); color: rgb(205,215,232);
+  background-image: -webkit-linear-gradient(top, rgba(255,255,255,.75), rgba(255,255,255,0) 48%, rgba(10,20,50,.32));
+  box-shadow: 0 0 12px 6px; opacity: .22; }
+#fx .cloud:before, #fx .cloud:after { content: ""; position: absolute; border-radius: 50%; background: inherit; box-shadow: 0 0 12px 6px; }
+#fx .cloud:before { width: 38%; height: 120%; left: 14%; top: -55%; }
+#fx .cloud:after { width: 48%; height: 165%; left: 40%; top: -95%; }
+#fx .cloud b { position: absolute; left: 8%; right: 8%; bottom: -16px; height: 14px; border-radius: 50%;
+  background: rgba(0,10,30,.35); box-shadow: 0 0 10px 6px rgba(0,10,30,.35); }
+#fx.fx-partly .cloud, #fx.fx-sun .cloud { background-color: #fff; color: #fff; opacity: .5; }
+#fx.fx-clouds .cloud { background-color: rgb(225,230,240); color: rgb(225,230,240); opacity: .4; }
+#fx.fx-cloudsnight .cloud { background-color: rgb(140,155,185); color: rgb(140,155,185); opacity: .24; }
+#fx.fx-rain .cloud, #fx.fx-storm .cloud { background-color: rgb(150,160,180); color: rgb(150,160,180); opacity: .36; }
+/* profondeur */
+#fx .cloud.d1 { -webkit-transform: scale(.62); opacity: .55 !important; }
+#fx .cloud.d1 { z-index: 1; } #fx .cloud.d2 { z-index: 2; } #fx .cloud.d3 { z-index: 3; }
+#fx.fx-partly .cloud.d1, #fx.fx-sun .cloud.d1 { opacity: .28 !important; }
+#fx.fx-partly .cloud.d3, #fx.fx-sun .cloud.d3 { opacity: .62 !important; }
+#fx.fx-clouds .cloud.d1 { opacity: .24 !important; } #fx.fx-clouds .cloud.d3 { opacity: .5 !important; }
+#fx.fx-cloudsnight .cloud.d1 { opacity: .14 !important; } #fx.fx-cloudsnight .cloud.d3 { opacity: .3 !important; }
+#fx.fx-rain .cloud.d1, #fx.fx-storm .cloud.d1 { opacity: .22 !important; } #fx.fx-rain .cloud.d3, #fx.fx-storm .cloud.d3 { opacity: .45 !important; }
+/* white texts in the band: a very thin dark outline. On the dark background it does not show;
+   it only appears where a light cloud or the daytime sky passes behind a digit. */
+#clock, #w-temp, #date, #w-desc, #w-extra, #w-city, .w-day, #hdate, #w-more {
+  text-shadow: 0 0 1px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.6), 0 1px 3px rgba(0,0,0,.35); }
+/* ---------- depth of the band's digits and icons ----------
+   "Extruded" digits: a darkening edge going down below each digit, then a soft drop shadow.
+   The dark outline comes first (readability over a light cloud). Nothing costs anything continuously: drawn once. */
+/* "rounded" digits: gradient inside the digit (white at the top, blue-grey at the bottom, small highlight in the upper middle)
+   = a rounded volume lit from above; dark outline + drop shadow with a filter on the whole block */
+/* the time in plain white too (gradient removed on request) */
+#clock .dv, #clock .colon, #clock .ampm { color: #fff; -webkit-text-fill-color: #fff; background: none; }
+
+#clock { -webkit-filter: none; text-shadow: 0 0 1px rgba(0,0,0,.8), 0 3px 6px rgba(0,0,0,.45); }
+/* weather: digits and texts in plain white (no gradient), with just a light shadow for readability */
+/* a touch thicker: iOS 9 only shows Quicksand's thin weight (variable font), so the stroke is thickened
+   with a white outline of the same colour */
+#w-temp { -webkit-text-stroke: 1.6px #fff; }
+.w-day .t { -webkit-text-stroke: .5px #fff; }
+#w-temp { color: #fff; -webkit-text-fill-color: #fff; background: none; -webkit-filter: none;
+  text-shadow: 0 0 1px rgba(0,0,0,.8), 0 2px 4px rgba(0,0,0,.45); }
+.w-day .t { color: #fff; text-shadow: 0 0 1px rgba(0,0,0,.85), 0 2px 3px rgba(0,0,0,.45); }
+.w-day .t small, .w-day .d, #date, #w-desc, #w-city, #hdate, #w-sun, #w-extra {
+  text-shadow: 0 0 1px rgba(0,0,0,.85), 0 1px 0 rgba(0,0,0,.55), 0 2px 3px rgba(0,0,0,.45); }
+/* weather icons (emojis): placed above the background, with a shadow */
+#w-icon, .w-day .i { text-shadow: 0 2px 1px rgba(0,0,0,.35), 0 4px 6px rgba(0,0,0,.45); }
+#topstat { -webkit-filter: drop-shadow(0 2px 2px rgba(0,0,0,.6)); }
+/* temperature font: rounded like the time, but thin (free OFL fonts, copied onto the iPad: www/fonts) */
+@font-face { font-family: "Quicksand"; src: url("fonts/quicksand.ttf") format("truetype"); }
+@font-face { font-family: "Nunito"; src: url("fonts/nunito.ttf") format("truetype"); }
+#w-temp, .w-day .t { font-family: "Quicksand", -apple-system, sans-serif; font-weight: normal; }   /* user's choice */

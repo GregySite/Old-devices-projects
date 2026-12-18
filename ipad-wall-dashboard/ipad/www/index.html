@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="style.css">
+<script>
+/* Safety net: if the layout or the script does not arrive (server restarting...),
+   the page reloads itself instead of staying frozen. app.js sets DASH_OK to true. */
+setTimeout(function () { if (!window.DASH_OK) location.reload(); }, 12000);
+</script>
+</head>
+<body>
+<div id="app">
+  <div id="topstat"><span id="wifi" class="ok"><svg width="20" height="15" viewBox="0 0 20 15"><path class="a3" d="M1 5.2 A13 13 0 0 1 19 5.2" /><path class="a2" d="M4 8.4 A8.6 8.6 0 0 1 16 8.4" /><path class="a1" d="M7 11.5 A4.3 4.3 0 0 1 13 11.5" /><circle cx="10" cy="13.4" r="1.4" /><path class="x" d="M3 1 L17 14" /></svg></span>
+  <div id="batt"><span id="batt-bolt">&#9889;&#xFE0E;</span><span id="batt-ico"><span id="batt-fill"></span><span id="batt-pct"></span></span></div></div>
+
+  <div id="left">
+    <div id="fx"></div>
+    <div id="clockbox">
+      <div id="clock">--:--</div>
+      <div id="date">&nbsp;</div>
+      <div id="hdate"><div id="hd-he" dir="rtl"></div><div id="hd-en"></div></div>
+    </div>
+    <div id="weather">
+      <div id="w-now">
+        <div id="w-city">&nbsp;</div>
+        <div><span id="w-icon">&nbsp;</span><span id="w-temp">--°</span></div>
+        <div id="w-desc">Waiting for the weather…</div>
+        <div id="w-extra">&nbsp;</div>
+        <div id="w-in"></div>
+      </div>
+      <div id="w-right"><div id="w-days"></div><div id="w-more"><div id="w-sun"></div><div id="w-ev"></div></div></div>
+    </div>
+  </div>
+
+  <div id="bottom">
+    <div id="center" class="col">
+      <div class="panel-title"><span id="list-title">Shopping</span><span id="list-count" class="muted"></span><span id="add-open">+</span></div>
+      <div id="list" class="scroll">
+        <div class="placeholder">Google Keep not connected yet.<br>The items of the shared note will appear here.</div>
+      </div>
+    </div>
+
+    <div id="right" class="col">
+      <div class="panel-title">Home</div>
+      <div id="devices" class="scroll">
+        <div class="placeholder">Tuya not connected yet.<br>Enter your credentials in the settings (⚙).</div>
+      </div>
+      <div id="groups"></div>
+      <div id="status" class="muted">&nbsp;</div>
+    </div>
+  </div>
+
+</div>
+<!-- sleep when there is no movement: black screen (the brightness is lowered by the app too) -->
+<div id="sleep-screen"></div>
+<!-- Pikud HaOref alerts: on top of everything (including the Shabbat screen) -->
+<div id="alert-screen">
+  <div class="al-in">
+    <div id="al-he" dir="rtl">&nbsp;</div>
+    <div id="al-text">&nbsp;</div>
+    <div id="al-areas" dir="rtl">&nbsp;</div>
+    <div id="al-count">&nbsp;</div>
+    <div id="al-hint">&nbsp;</div>
+  </div>
+</div>
+<audio id="al-snd" preload="auto"></audio>
+<!-- Shabbat and holidays mode: a plain screen covering everything, no active button -->
+<div id="shabbat-screen">
+  <div class="sh-in">
+    <div id="sh-title">Shabbat Shalom</div>
+    <div id="sh-label">&nbsp;</div>
+    <div id="sh-clock">--:--</div>
+    <div id="sh-date">&nbsp;</div>
+    <div id="sh-hdate">&nbsp;</div>
+    <div id="sh-foot"><span id="sh-out"></span><span id="sh-weather"></span></div>
+  </div>
+</div>
+<!-- adding a one-off item: opened by the blue + of the "Shopping" title -->
+<div id="add-pop">
+  <div class="card">
+    <div class="t">Add to the list</div>
+    <form id="add-form" autocomplete="off">
+      <input id="add-input" type="text" placeholder="Item, e.g. milk, 2 lemons…">
+      <button id="add-btn" type="submit">Add</button>
+    </form>
+    <button class="close" id="add-close" type="button">Cancel</button>
+  </div>
+</div>
+<div id="timer-pop">
+  <div class="card">
+    <div id="timer-name">&nbsp;</div>
+    <div id="timer-state" class="muted">&nbsp;</div>
+    <div class="trow"><button data-m="-1" class="on">Turn on</button><button data-m="0" class="off">Turn off</button></div>
+    <div class="trow dur"><button data-m="15">15 min</button><button data-m="30">30 min</button><button data-m="60">60 min</button><button data-m="90">90 min</button><button data-m="120">2 h</button></div>
+    <button class="close">Close</button>
+  </div>
+</div>
+<div id="ticker"><div id="ticker-inner">Loading the news…</div></div>
+<a id="gear" href="/settings" title="Settings">⚙</a>
+<script src="app.js"></script>
+</body>
+</html>

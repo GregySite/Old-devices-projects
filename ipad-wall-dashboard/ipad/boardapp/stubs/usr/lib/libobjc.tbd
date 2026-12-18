@@ -1,0 +1,10 @@
+--- !tapi-tbd
+tbd-version: 4
+targets: [ armv7-ios ]
+install-name: /usr/lib/libobjc.A.dylib
+current-version: 1.0
+exports:
+  - targets: [ armv7-ios ]
+    symbols: [ _objc_msgSend, _objc_msgSend_stret, _objc_getClass, _sel_registerName,
+               _objc_allocateClassPair, _objc_registerClassPair, _class_addMethod ]
+...

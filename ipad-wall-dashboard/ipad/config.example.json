@@ -1,0 +1,20 @@
+{
+  "port": 8080,
+  "city": "London",
+  "lat": 51.5072,
+  "lon": -0.1276,
+  "rss": [
+    "https://feeds.bbci.co.uk/news/rss.xml",
+    "https://feeds.npr.org/1001/rss.xml"
+  ],
+  "keep": {
+    "enabled": false,
+    "email": "",
+    "master_token": "",
+    "note_title": "Shopping list"
+  },
+  "tuya": {
+    "enabled": false,
+    "devices": []
+  }
+}

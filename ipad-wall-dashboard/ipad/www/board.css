@@ -1,0 +1,140 @@
+/* Tuya settings board (Shabbat, holidays, week): same spirit as the approved mock-up (dark, yellow accent). */
+html, body { margin: 0; background: #0F1115; color: #E8EAED; font-family: -apple-system, "Helvetica Neue", Helvetica, sans-serif;
+  -webkit-text-size-adjust: 100%; }
+* { box-sizing: border-box; }
+button, select, input { font-family: inherit; font-size: inherit; }
+button { cursor: pointer; }
+#app { max-width: 1280px; margin: 0 auto; padding: 18px 20px 40px; }
+
+#top { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: center; align-items: center;
+  -webkit-justify-content: space-between; justify-content: space-between; margin: -6px; }
+#top > * { margin: 6px; }
+.week { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.week .ttl { min-width: 220px; margin: 0 10px; }
+.week h1 { margin: 0; font-size: 23px; font-weight: 700; }
+#dateLabel { font-size: 14px; color: #9AA0A6; margin-top: 2px; }
+.nav { width: 44px; height: 44px; border-radius: 10px; border: 1px solid #2A2F3A; background: #181B22; color: #E8EAED;
+  display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+.seg { display: -webkit-flex; display: flex; padding: 4px; background: #181B22; border: 1px solid #2A2F3A; border-radius: 12px; }
+.seg button { height: 40px; padding: 0 14px; border-radius: 9px; border: 0; background: transparent; color: #9AA0A6; font-size: 15px; font-weight: 600; }
+.seg button.on { background: #2A2F3A; color: #E8EAED; }
+.actions { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.actions > * { margin-left: 10px; }
+#status { font-size: 13px; color: #9AA0A6; text-align: right; max-width: 170px; }
+#status.ok { color: #7FD49B; } #status.err { color: #FF9B9B; }
+.primary { height: 46px; padding: 0 18px; border-radius: 12px; border: 0; background: #F2B544; color: #1A1300; font-size: 15px; font-weight: 700; }
+.primary[disabled] { opacity: .35; cursor: default; }
+.ghost { height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid #3A4050; background: transparent; color: #E8EAED; font-size: 15px; font-weight: 600; }
+.danger { height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #4A2A2A; background: transparent; color: #FF9B9B; font-size: 14px; }
+.small { height: 40px; padding: 0 12px; border-radius: 9px; border: 1px solid #3A4050; background: transparent; color: #C9CDD3; font-size: 13px; }
+
+main { margin-top: 18px; }
+.card { background: #181B22; border: 1px solid #2A2F3A; border-radius: 16px; padding: 16px 18px; }
+.cols { display: -webkit-flex; display: flex; -webkit-align-items: flex-start; align-items: flex-start; }
+.cols > .grow { -webkit-flex: 1; flex: 1; min-width: 0; }
+.cols > .side { width: 290px; -webkit-flex-shrink: 0; flex-shrink: 0; margin-left: 18px; }
+.side .card { margin-bottom: 14px; }
+.label { font-size: 12px; color: #9AA0A6; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+.muted { color: #9AA0A6; font-size: 13px; line-height: 1.5; }
+.rowkv { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; font-size: 14px; margin: 6px 0; }
+.rowkv span:first-child { color: #9AA0A6; }
+
+/* timeline */
+.head { display: -webkit-flex; display: flex; }
+.head .name { -webkit-flex-shrink: 0; flex-shrink: 0; font-size: 13px; color: #9AA0A6; padding-top: 26px; }
+.axis { position: relative; -webkit-flex: 1; flex: 1; height: 54px; }
+.axis .mark { position: absolute; top: 0; font-size: 12px; white-space: nowrap; line-height: 1.3; }
+.axis .mark.before { color: #F2B544; -webkit-transform: translateX(-100%); transform: translateX(-100%); padding-right: 6px; text-align: right; }
+.axis .mark.in, .axis .mark.out { color: #8FB3FF; padding-left: 6px; }
+.axis .ticks { position: absolute; left: 0; right: 0; bottom: 0; height: 16px; font-size: 12px; color: #6B7280; }
+.axis .ticks span { position: absolute; -webkit-transform: translateX(-50%); transform: translateX(-50%); white-space: nowrap; }
+.rows { position: relative; margin-top: 8px; }
+.bg { position: absolute; top: 0; bottom: 0; right: 0; pointer-events: none; }
+.bg div { position: absolute; top: 0; bottom: 0; }
+.bg .shab { background: rgba(110,140,220,0.10); }
+.bg .grid { width: 1px; background: #232733; }
+.bg .line { width: 2px; background: #8FB3FF; }
+.bg .dash { border-left: 1px dashed #F2B544; }
+.row { position: relative; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; border-top: 1px solid #262A33; min-height: 80px; }
+.row .who { -webkit-flex-shrink: 0; flex-shrink: 0; padding-right: 10px; }
+.row .who .n { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .who .note { font-size: 12px; color: #9AA0A6; margin-top: 2px; }
+.row .who .ctl { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-top: 4px; }
+.row .who .ctl > * { margin-right: 8px; }
+.lockchk { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; font-size: 13px; color: #C9CDD3; height: 40px; }
+.lockchk input { width: 20px; height: 20px; margin: 0 8px 0 0; }
+.lockbtn { height: 44px; padding: 0 14px; border-radius: 22px; font-size: 14px; font-weight: 600; background: transparent; color: #9AA0A6; border: 1px solid #3A4050; }
+.lockbtn.on { background: #F2B544; color: #1A1300; border-color: #F2B544; }
+.track { position: relative; -webkit-flex: 1; flex: 1; height: 32px; background: rgba(255,255,255,0.03); border-radius: 7px; }
+.bar { position: absolute; top: 0; bottom: 0; border: 0; padding: 0 4px; background: #F2B544; border-radius: 7px; color: #1A1300; font-size: 12px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar.offonly { background: -webkit-linear-gradient(left, rgba(242,181,68,0), rgba(242,181,68,.55)); background: linear-gradient(to right, rgba(242,181,68,0), rgba(242,181,68,.55)); color: #F2B544; text-align: right; }
+.bar.keep { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.bar.sel { box-shadow: 0 0 0 2px #0F1115, 0 0 0 4px #FFFFFF; }
+.foot { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-justify-content: space-between; justify-content: space-between;
+  -webkit-align-items: center; align-items: center; padding-top: 14px; border-top: 1px solid #262A33; margin-top: 4px; }
+.legend { font-size: 13px; color: #9AA0A6; }
+.legend i { display: inline-block; width: 22px; height: 12px; border-radius: 4px; vertical-align: middle; margin: 0 6px 0 14px; }
+.addbtn { height: 44px; padding: 0 18px; border-radius: 10px; border: 1px dashed #3A4050; background: transparent; color: #E8EAED; font-size: 15px; }
+
+/* champs */
+.field { margin: 0 0 12px; }
+.field label { display: block; font-size: 13px; color: #9AA0A6; margin-bottom: 6px; }
+select, input[type=time] { width: 100%; height: 44px; border-radius: 10px; border: 1px solid #2A2F3A; background: #0F1115; color: #E8EAED; font-size: 15px; padding: 0 10px; }
+.err { color: #FF9B9B; font-size: 13px; margin: 0 0 10px; }
+.btns { display: -webkit-flex; display: flex; }
+.btns > * { -webkit-flex: 1; flex: 1; margin-right: 8px; }
+.btns > *:last-child { margin-right: 0; }
+.checks label { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; height: 40px; font-size: 14px; }
+.checks input { width: 18px; height: 18px; margin: 0 10px 0 0; }
+
+/* window */
+.modal { display: none; position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: rgba(0,0,0,.55); z-index: 10; overflow-y: auto; }
+.modal.on { display: block; }
+.modal .box { width: 460px; max-width: 94%; margin: 60px auto; background: #1D2129; border: 1px solid #2F3542; border-radius: 18px; padding: 22px; }
+.modal h2 { margin: 0 0 14px; font-size: 20px; }
+.grid2 { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -5px; }
+.grid2 button { width: calc(50% - 10px); margin: 5px; height: 46px; border-radius: 10px; border: 1px solid #2F3542; background: #0F1115; color: #E8EAED; font-size: 15px; text-align: left; padding: 0 14px; }
+
+/* week */
+table.week { width: 100%; border-collapse: collapse; }
+table.week th { text-align: left; font-size: 12px; color: #9AA0A6; font-weight: 500; padding: 6px 8px; border-bottom: 1px solid #262A33; }
+table.week td { padding: 10px 8px; border-bottom: 1px solid #262A33; vertical-align: middle; font-size: 15px; }
+.days button { width: 34px; height: 34px; margin-right: 3px; border-radius: 17px; border: 1px solid #3A4050; background: transparent; color: #9AA0A6; font-size: 13px; font-weight: 600; }
+.days button.on { background: #F2B544; border-color: #F2B544; color: #1A1300; }
+table.week input[type=time] { width: 120px; }
+
+/* Tuya automations */
+.auto { padding: 12px 0; border-top: 1px solid #262A33; }
+.auto:first-child { border-top: 0; }
+.auto .t { font-weight: 600; font-size: 15px; }
+.auto .t small { font-weight: 500; font-size: 12px; margin-left: 8px; padding: 2px 8px; border-radius: 10px; background: #2A2F3A; color: #9AA0A6; }
+.auto .t small.on { background: rgba(127,212,155,.18); color: #7FD49B; }
+.auto .w { font-size: 13px; color: #C9CDD3; margin-top: 4px; }
+.auto .a { font-size: 13px; color: #9AA0A6; margin-top: 2px; }
+
+@media (max-width: 900px) {
+  .cols { display: block; }
+  .cols > .side { width: auto; margin: 18px 0 0; }
+  #app { padding: 12px; }
+}
+
+/* on the iPad's screen (?k=1): the "Home" app blocks whole-page scrolling;
+   so the area below the header scrolls on its own, like a separate frame (finger scrolling) */
+html.k, html.k body { height: 100%; overflow: hidden; }
+html.k #app { height: 100%; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; padding-bottom: 0; }
+html.k #main { -webkit-flex: 1; flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 30px; }
+
+/* from one day to the next: midnight as a dotted white line + "Midnight / Saturday"; darker night; sunrise */
+.bg .night { background: rgba(0,0,0,0.22); }
+.bg .midnight { width: 0; border-left: 2px dashed rgba(232,234,237,.55); }
+.axis .mark.day { color: #E8EAED; padding-left: 6px; font-weight: 600; }
+.axis .mark.sun { color: #FFB86B; padding-left: 6px; }
+
+/* dragging a time range: time bubble and edges easier to grab */
+#tip { display: none; position: fixed; z-index: 30; padding: 8px 12px; border-radius: 10px; background: #FFFFFF; color: #1A1300;
+  font-size: 15px; font-weight: 700; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+.bar { cursor: ew-resize; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.bar:before, .bar:after { content: ""; position: absolute; top: 7px; bottom: 7px; width: 3px; border-radius: 2px; background: rgba(26,19,0,.35); }
+.bar:before { left: 4px; } .bar:after { right: 4px; }
+.bar.offonly:before { display: none; }

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <div id="left" class="col">
+    <div id="clock">--:--</div>
+    <div id="date">&nbsp;</div>
+    <div id="weather">
+      <div id="w-now">
+        <span id="w-icon">&nbsp;</span>
+        <span id="w-temp">--°</span>
+        <div id="w-desc">Waiting for the weather…</div>
+        <div id="w-extra">&nbsp;</div>
+      </div>
+      <div id="w-days"></div>
+    </div>
+  </div>
+
+  <div id="center" class="col">
+    <div class="panel-title"><span id="list-title">Shopping</span><span id="list-count" class="muted"></span></div>
+    <div id="list" class="scroll">
+      <div class="placeholder">Google Keep not connected yet.<br>The items of the shared note will appear here.</div>
+    </div>
+    <form id="add-form" autocomplete="off">
+      <input id="add-input" type="text" placeholder="Add an item…">
+      <button id="add-btn" type="submit">+</button>
+    </form>
+  </div>
+
+  <div id="right" class="col">
+    <div class="panel-title">Home</div>
+    <div id="devices" class="scroll">
+      <div class="placeholder">Tuya not connected yet.<br>Plugs and lights will appear here.</div>
+    </div>
+    <div id="status" class="muted">&nbsp;</div>
+  </div>
+
+</div>
+<div id="ticker"><div id="ticker-inner">Loading the news…</div></div>
+<script src="app.js"></script>
+</body>
+</html>

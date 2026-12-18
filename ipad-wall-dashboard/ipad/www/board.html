@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shabbat settings · Tuya</title>
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <button class="ghost" id="home" style="display:none">← Home board</button>
+    <button class="ghost" id="showipad" style="display:none">Show on the iPad</button>
+    <div class="week">
+      <button class="nav" id="prev" aria-label="Previous week"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="ttl"><h1>Shabbat settings</h1><div id="dateLabel">&nbsp;</div></div>
+      <button class="nav" id="next" aria-label="Next week"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="seg" id="tabs">
+      <button data-tab="shabbat">Shabbat</button><button data-tab="holidays">Holidays</button><button data-tab="weekdays">Week</button><button data-tab="tuya">In Tuya</button>
+    </div>
+    <div class="seg" id="modes"><button data-mode="simple">Simple</button><button data-mode="full">Full</button></div>
+    <div class="actions">
+      <div id="status">&nbsp;</div>
+      <button class="ghost" id="save">Save the plan</button>
+      <button class="primary" id="apply" disabled title="Step 3: after your go-ahead, screen by screen">Apply to Tuya</button>
+    </div>
+  </header>
+  <main id="main"></main>
+</div>
+<div id="modal" class="modal"></div>
+<script src="board.js"></script>
+</body>
+</html>

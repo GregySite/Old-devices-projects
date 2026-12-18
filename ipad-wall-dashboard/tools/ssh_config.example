@@ -1,0 +1,33 @@
+# SSH access to the iPad 3 (iOS 9, old OpenSSH) through the USB relay: ssh -F ssh_config ipad
+Host ipad
+    HostName 127.0.0.1
+    Port 2222
+    User root
+    IdentityFile ~/.ssh/ipad_key
+    IdentitiesOnly yes
+    HostKeyAlgorithms +ssh-rsa
+    PubkeyAcceptedAlgorithms +ssh-rsa
+    KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group1-sha1,diffie-hellman-group-exchange-sha1
+    Ciphers +aes128-cbc,aes256-cbc,3des-cbc
+    MACs +hmac-sha1
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+    LogLevel ERROR
+    ConnectTimeout 20
+
+# Same over Wi-Fi (address shown at the top of the settings; the iPad's screen must be on)
+Host ipad-wifi
+    HostName IPAD-IP-ADDRESS
+    Port 22
+    User root
+    IdentityFile ~/.ssh/ipad_key
+    IdentitiesOnly yes
+    HostKeyAlgorithms +ssh-rsa
+    PubkeyAcceptedAlgorithms +ssh-rsa
+    KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group1-sha1,diffie-hellman-group-exchange-sha1
+    Ciphers +aes128-cbc,aes256-cbc,3des-cbc
+    MACs +hmac-sha1
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+    LogLevel ERROR
+    ConnectTimeout 20
